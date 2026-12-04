@@ -186,81 +186,67 @@
   .fx-bar.low i{background:#d6473c;}
   @media (max-width:1000px){ .fx-grid{grid-template-columns:1fr;} .fx-sel{position:static;width:auto;max-height:none;border-radius:0;border:none;border-top:1px solid #d6def3;} }
 
-  /* ================= COMMAND CENTER (dashboard) ================= */
+  /* ================= COMMAND CENTER (dashboard) — flat black + lime, 7-rule cleanup ================= */
   #panel-dashboard{padding:0;}
-  .cc{--lime:#a4e22c;--lime2:#5f9a14;--ink:#0a0d11;--g:rgba(255,255,255,.065);--gb:rgba(255,255,255,.11);--mute:#97a0b2;
-    min-height:calc(100vh - 20px);border-radius:26px;padding:22px;color:#fff;font-family:'Inter',sans-serif;
-    background:radial-gradient(900px 500px at 15% -10%,rgba(164,226,44,.13),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(60,90,160,.18),transparent 60%),linear-gradient(160deg,#171b22,#0b0d11 70%);}
-  .cc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;}
-  .cc .g{background:var(--g);border:1px solid var(--gb);border-radius:22px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.25);animation:ccIn .5s cubic-bezier(.2,.8,.2,1) both;}
-  .cc .g:nth-child(2){animation-delay:.05s}.cc .g:nth-child(3){animation-delay:.1s}.cc .g:nth-child(4){animation-delay:.14s}.cc .g:nth-child(5){animation-delay:.18s}.cc .g:nth-child(6){animation-delay:.22s}
-  @keyframes ccIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .cc .g.lime{background:linear-gradient(150deg,rgba(164,226,44,.92),rgba(80,130,18,.88));color:#0c1706;border-color:rgba(255,255,255,.25);}
-  .cc small{display:block;font-size:11.5px;color:var(--mute);font-weight:500;margin-top:2px;}
-  .cc .lime small{color:rgba(12,23,6,.62);}
-  .cc-hero{grid-column:span 7;grid-row:span 2;min-height:330px;}
-  .cc-hello{display:flex;align-items:center;gap:10px;}
-  .cc-hello b{font-family:'Sora',sans-serif;font-size:15px;}
-  .cc-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--lime),var(--lime2));color:#0c1706;font-weight:800;display:flex;align-items:center;justify-content:center;}
-  .cc-live{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--gb);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;}
-  .cc-live i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(164,226,44,.6);animation:ccPulse 1.8s infinite;}
-  @keyframes ccPulse{70%{box-shadow:0 0 0 9px rgba(164,226,44,0)}100%{box-shadow:0 0 0 0 rgba(164,226,44,0)}}
-  .cc-big{font-family:'Doto','JetBrains Mono',monospace;font-weight:900;font-size:clamp(54px,7vw,104px);line-height:1;margin-top:26px;letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;text-shadow:0 0 30px rgba(164,226,44,.25);}
-  .cc-big em{font-style:normal;font-size:.32em;color:var(--mute);font-family:'Inter',sans-serif;font-weight:600;}
-  .cc-cap{color:var(--mute);font-size:13px;margin-top:6px;}
-  .cc-wave{width:100%;height:70px;margin-top:20px;display:block;}
-  .cc-days{display:flex;gap:8px;align-items:flex-end;margin-top:12px;height:64px;}
-  .cc-days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mute);font-weight:600;}
-  .cc-days i{display:block;width:100%;max-width:34px;border-radius:6px;background:rgba(255,255,255,.12);transition:height .6s cubic-bezier(.2,.8,.2,1);}
-  .cc-days div.t i{background:linear-gradient(var(--lime),var(--lime2));box-shadow:0 0 14px rgba(164,226,44,.45);}
-  .cc-perf{grid-column:span 5;grid-row:span 2;display:flex;flex-direction:column;}
-  .cc-ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
-  .cc-ttl b{font-family:'Sora',sans-serif;font-size:16px;}
-  .cc-pills{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:4px;border-radius:999px;}
-  .cc-pills button{background:transparent;color:inherit;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;opacity:.75;transition:.2s;}
-  .cc-pills button.on{background:#fff;color:#0c1706;opacity:1;box-shadow:0 4px 12px rgba(0,0,0,.2);}
-  .cc-perf-nums{display:grid;grid-template-columns:auto 1.5fr auto;gap:18px;margin:20px 0 6px;}
-  .cc-perf-nums span{font-family:'Doto','JetBrains Mono',monospace;font-weight:900;font-size:28px;}
-  .cc-perf-nums em{font-style:normal;font-weight:700;margin-left:2px;}
-  .cc-chart{width:100%;flex:1;min-height:120px;margin-top:10px;}
-  .cc-sm{grid-column:span 3;min-height:178px;display:flex;flex-direction:column;}
-  .cc-ico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:17px;position:absolute;top:16px;right:16px;}
-  .cc-ico.dark{background:rgba(0,0,0,.14);border-color:rgba(0,0,0,.1);}
-  .cc-lab{font-size:13.5px;font-weight:700;font-family:'Sora',sans-serif;}
-  .cc-val{font-family:'Doto','JetBrains Mono',monospace;font-weight:900;font-size:38px;margin:14px 0 10px;line-height:1;}
-  .cc-val em{font-style:normal;font-family:'Inter',sans-serif;font-size:12px;color:var(--lime);margin-left:6px;font-weight:700;}
-  .cc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto;}
-  .cc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lime2),var(--lime));transition:width .8s cubic-bezier(.2,.8,.2,1);}
-  .cc-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:10px;gap:8px;}
-  .cc-foot b{color:#fff;font-weight:700;} .cc-foot.dark{color:rgba(12,23,6,.65);} .cc-foot.dark b{color:#0c1706;}
-  .cc-mini{display:flex;gap:5px;align-items:flex-end;height:26px;margin-top:auto;}
-  .cc-mini i{flex:1;border-radius:4px;background:rgba(255,255,255,.14);min-height:4px;transition:height .6s;} .cc-mini i.t{background:var(--lime);}
-  .cc-users{grid-column:span 3;min-height:178px;display:flex;flex-direction:column;}
-  .cc-gauge{height:8px;border-radius:99px;background:rgba(0,0,0,.18);margin-top:auto;overflow:hidden;} .cc-gauge i{display:block;height:100%;background:#0c1706;border-radius:99px;width:0;transition:width .8s;}
-  .cc-cat{grid-column:span 3;} .cc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
-  .cc-tiles div{background:rgba(255,255,255,.06);border:1px solid var(--gb);border-radius:14px;padding:12px;}
-  .cc-tiles b{font-family:'Doto','JetBrains Mono',monospace;font-size:24px;font-weight:900;display:block;}
-  .cc-mix{grid-column:span 4;} #cc-mix{margin-top:12px;display:grid;gap:9px;}
-  .cc-mixrow{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:10px;font-size:12px;color:var(--mute);}
-  .cc-mixrow div{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;} .cc-mixrow i{display:block;height:100%;border-radius:99px;transition:width .8s;} .cc-mixrow b{color:#fff;text-align:right;}
-  .cc-quick{grid-column:span 2;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:30px !important;}
-  .cc-quick button{flex:1;background:rgba(255,255,255,.07);border:1px solid var(--gb);color:#fff;border-radius:20px;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;transition:.2s;min-height:52px;}
-  .cc-quick button span{font-size:10.5px;color:var(--mute);font-weight:600;}
-  .cc-quick button:hover{background:linear-gradient(150deg,var(--lime),var(--lime2));color:#0c1706;transform:translateY(-2px);} .cc-quick button:hover span{color:#0c1706;}
+  .cc{--lime:#a4e22c;--bg:#0b0e10;--card:#12161a;--line:#222a31;--tx:#f2f5f7;--mute:#8a949e;--r:16px;--r2:10px;--bad:#ff7a5c;
+    min-height:calc(100vh - 20px);border-radius:var(--r);padding:22px;color:var(--tx);font-family:'Inter',sans-serif;background:var(--bg);}
+  .cc svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .cc small{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-top:2px;}
+  .cc .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;}
+  .cc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .cc-top h2{font-family:'Sora',sans-serif;font-size:20px;margin:0;font-weight:700;}
+  .cc-top .sp{flex:1;}
+  .cc-online{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);}
+  .cc-online i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:block;}
+  .cc-pills{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:var(--r2);}
+  .cc-pills button{background:transparent;color:var(--mute);padding:7px 14px;border:0;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .cc-pills button.on{background:var(--lime);color:#0b0e10;}
+  .cc-grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr);}
+  .cc-att{grid-column:span 12;display:grid;grid-template-columns:repeat(5,1fr);padding:0 !important;overflow:hidden;}
+  .cc-att button{display:flex;align-items:center;gap:12px;padding:16px 18px;background:transparent;border:0;border-left:1px solid var(--line);color:var(--tx);cursor:pointer;text-align:left;font-family:inherit;}
+  .cc-att button:first-child{border-left:0;}
+  .cc-att button:hover{background:#171c21;}
+  .cc-att b{font-family:'Sora',sans-serif;font-size:24px;line-height:1;display:block;color:var(--mute);}
+  .cc-att button.hot b{color:var(--lime);} .cc-att button.hot svg.i{color:var(--lime);} .cc-att svg.i{color:var(--mute);}
+  .cc-att span{font-size:12px;color:var(--mute);display:block;margin-top:4px;}
+  .cc-kpi{grid-column:span 12;display:grid;grid-template-columns:repeat(6,1fr);padding:0 !important;}
+  .cc-kpi > div{padding:18px;border-left:1px solid var(--line);min-width:0;}
+  .cc-kpi > div:first-child{border-left:0;}
+  .cc-kpi label{font-size:12px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:8px;}
+  .cc-kpi .v{font-family:'Sora',sans-serif;font-weight:700;font-size:26px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cc-kpi .d{font-size:12px;color:var(--mute);} .cc-kpi .d.up{color:var(--lime);} .cc-kpi .d.dn{color:var(--bad);}
+  .cc-chartc{grid-column:span 8;} .cc-mixc{grid-column:span 4;}
+  .cc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .cc-head b{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;display:block;}
+  .cc-seg{display:flex;gap:4px;} .cc-seg button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .cc-seg button.on{border-color:var(--lime);color:var(--lime);}
+  #cc-chart{width:100%;height:230px;display:block;}
+  #cc-chart text{fill:var(--mute);font-size:10px;font-family:'Inter',sans-serif;}
+  .cc-mixrow{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:10px;font-size:12.5px;color:var(--mute);padding:7px 0;}
+  .cc-mixrow div{height:8px;border-radius:4px;background:#1b2127;overflow:hidden;} .cc-mixrow i{display:block;height:100%;border-radius:4px;}
+  .cc-mixrow b{color:var(--tx);text-align:right;font-weight:700;}
+  .cc-tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:12.5px;color:var(--mute);}
+  .cc-tot b{color:var(--tx);font-family:'Sora',sans-serif;font-size:16px;}
   .cc-recent{grid-column:span 7;} .cc-side{grid-column:span 5;}
-  .cc-link{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--gb);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;}
-  .cc-link:hover{background:var(--lime);color:#0c1706;}
-  .cc-ord{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;}
-  .cc-ord:last-child{border-bottom:none;} .cc-ord b{font-weight:700;} .cc-ord small{margin:0;}
+  .cc-link{background:transparent;color:var(--lime);border:1px solid var(--line);border-radius:var(--r2);padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;}
+  .cc-link:hover{border-color:var(--lime);}
+  .cc-ord{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;}
+  .cc-ord b{font-weight:700;} .cc-ord small{margin:2px 0 0;}
   .cc-ord .amt{font-family:'JetBrains Mono',monospace;font-weight:700;}
-  .cc-chip{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em;}
-  .cc-empty{color:var(--mute);font-size:13px;padding:16px 0;}
-  .cc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.06);}
-  .cc-row:last-child{border:none;} .cc-row span:last-child{font-weight:800;font-family:'JetBrains Mono',monospace;}
-  .cc-row .low{color:#ff8a6b;} .cc-row .ok{color:var(--lime);}
-  @media (max-width:1180px){.cc-hero,.cc-perf{grid-column:span 12;grid-row:auto;}.cc-sm,.cc-users{grid-column:span 6;}.cc-cat,.cc-mix{grid-column:span 6;}.cc-quick{grid-column:span 12;flex-direction:row;border-radius:24px !important;}.cc-recent,.cc-side{grid-column:span 12;}}
-  @media (max-width:640px){.cc{padding:12px;border-radius:18px;}.cc-sm,.cc-users,.cc-cat,.cc-mix{grid-column:span 12;}.cc-perf-nums span{font-size:26px;}}
-  @media (prefers-reduced-motion:reduce){.cc .g,.cc-live i{animation:none;}}
+  .cc-st{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-width:92px;}
+  .cc-st i{width:8px;height:8px;border-radius:50%;display:block;}
+  .cc-empty{color:var(--mute);font-size:13px;padding:16px 0;border-top:1px solid var(--line);}
+  .cc-sec{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;}
+  .cc-sec small{margin:0;} .cc-sec + div{margin-bottom:6px;} .cc-div{border-top:1px solid var(--line);margin:14px 0;}
+  .cc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:13px;border-top:1px solid var(--line);}
+  .cc-row span:last-child{font-weight:700;font-family:'JetBrains Mono',monospace;} .cc-row .low{color:var(--bad);} .cc-row .ok{color:var(--lime);}
+  .cc-quick{grid-column:span 12;display:grid;grid-template-columns:repeat(5,1fr) 1.4fr;padding:0 !important;overflow:hidden;}
+  .cc-quick button{display:flex;align-items:center;gap:10px;padding:16px 18px;background:transparent;border:0;border-left:1px solid var(--line);color:var(--tx);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;}
+  .cc-quick button:first-child{border-left:0;} .cc-quick button:hover{background:#171c21;color:var(--lime);}
+  .cc-quick .cat{display:flex;gap:18px;align-items:center;padding:12px 18px;border-left:1px solid var(--line);font-size:12px;color:var(--mute);}
+  .cc-quick .cat b{display:block;color:var(--tx);font-family:'Sora',sans-serif;font-size:17px;}
+  @media (max-width:1180px){.cc-chartc,.cc-mixc,.cc-recent,.cc-side{grid-column:span 12;}.cc-kpi{grid-template-columns:repeat(3,1fr);}.cc-kpi > div:nth-child(4){border-left:0;}.cc-kpi > div:nth-child(n+4){border-top:1px solid var(--line);}.cc-att{grid-template-columns:repeat(3,1fr);}.cc-quick{grid-template-columns:repeat(3,1fr);}.cc-quick .cat{grid-column:span 3;border-left:0;border-top:1px solid var(--line);}}
+  @media (max-width:640px){.cc{padding:12px;}.cc-kpi,.cc-att,.cc-quick{grid-template-columns:repeat(2,1fr);}.cc-att button,.cc-kpi > div{border-left:0;border-top:1px solid var(--line);}.cc-quick .cat{grid-column:span 2;flex-wrap:wrap;}.cc-ord{grid-template-columns:1fr auto;}.cc-st{display:none;}}
 
   .ban-prev{height:150px;border-radius:14px;margin-bottom:16px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;padding:0 22px;background:linear-gradient(120deg,#222,#444) center/cover;}
   .ban-prev .bp-t{font-size:10px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;display:inline-block;}
@@ -376,89 +362,87 @@
     <!-- ============ DASHBOARD ============ -->
     <div class="panel active" id="panel-dashboard">
       <div class="cc">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+          <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+          <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+          <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+          <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+          <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.3 2.4 3.7 5.2"/></symbol>
+          <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+          <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></symbol>
+          <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h6v15z"/></symbol>
+          <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+          <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M10 8c4 0 4 4 0 4l4 4"/></symbol>
+          <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></symbol>
+          <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+        </defs></svg>
+
+        <div class="cc-top">
+          <div><h2>Dashboard</h2><small>Hello, <span id="cc-admin">Admin</span></small></div>
+          <div class="sp"></div>
+          <div class="cc-online"><i></i><span><b id="cc-live-n" style="color:#fff">0</b> online now</span></div>
+          <div class="cc-pills" id="cc-pills"><button data-r="1">Today</button><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button></div>
+        </div>
+
         <div class="cc-grid">
-          <!-- hero -->
-          <section class="g cc-hero">
-            <div class="cc-hello"><span class="cc-avatar">Z</span><div><small>Hello,</small><b id="cc-admin">Admin</b></div><span class="cc-live"><i></i><span id="cc-live-n">0</span> online</span></div>
-            <div class="cc-big"><span id="cc-rev-today">0</span><em>&#8377;</em></div>
-            <div class="cc-cap">Today&#8217;s revenue &middot; <span id="cc-ord-today">0</span> orders</div>
-            <svg class="cc-wave" id="cc-wave" viewBox="0 0 400 70" preserveAspectRatio="none"></svg>
-            <div class="cc-days" id="cc-days"></div>
+          <!-- needs attention: one grouped card -->
+          <section class="card cc-att" id="cc-att">
+            <button data-go="panel-orders"><svg class="i"><use href="#i-box"/></svg><div><b id="cc-a-pend">0</b><span>Orders to confirm</span></div></button>
+            <button data-go="panel-orders"><svg class="i"><use href="#i-wallet"/></svg><div><b id="cc-a-upi">0</b><span>UPI to verify</span></div></button>
+            <button data-go="panel-returns"><svg class="i"><use href="#i-undo"/></svg><div><b id="cc-a-ret">0</b><span>Returns to review</span></div></button>
+            <button data-go="panel-deliveryboys"><svg class="i"><use href="#i-truck"/></svg><div><b id="cc-unassigned">0</b><span>Not assigned</span></div></button>
+            <button data-go="panel-products"><svg class="i"><use href="#i-alert"/></svg><div><b id="cc-low">0</b><span>Low stock</span></div></button>
           </section>
-          <!-- performance (lime) -->
-          <section class="g lime cc-perf">
-            <div class="cc-ttl"><div><b id="cc-perf-title">Store performance</b><small id="cc-perf-sub">Last 7 days</small></div>
-              <div class="cc-pills" id="cc-pills"><button data-r="1">Today</button><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button></div></div>
-            <div class="cc-perf-nums"><div><span id="cc-perf-rate">0</span><em>%</em><small>Delivery success</small></div><div><span id="cc-perf-rev">0</span><small>Revenue (&#8377;)</small></div><div><span id="cc-perf-ord">0</span><small>Orders</small></div></div>
-            <svg class="cc-chart" id="cc-chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+
+          <!-- KPIs: one grouped card, no nested cards -->
+          <section class="card cc-kpi">
+            <div><label><svg class="i"><use href="#i-coin"/></svg>Revenue</label><div class="v" id="cc-k-rev">0</div><div class="d" id="cc-k-rev-d">&nbsp;</div></div>
+            <div><label><svg class="i"><use href="#i-box"/></svg>Orders</label><div class="v" id="cc-k-ord">0</div><div class="d" id="cc-k-ord-d">&nbsp;</div></div>
+            <div><label><svg class="i"><use href="#i-chart"/></svg>Avg order</label><div class="v" id="cc-k-aov">0</div><div class="d" id="cc-k-aov-d">&nbsp;</div></div>
+            <div><label><svg class="i"><use href="#i-check"/></svg>Delivered</label><div class="v" id="cc-k-dlv">0%</div><div class="d" id="cc-k-dlv-d">&nbsp;</div></div>
+            <div><label><svg class="i"><use href="#i-users"/></svg>Customers</label><div class="v"><span id="stat-users">0</span></div><div class="d"><span id="cc-new-today">0</span> new today &middot; <span id="cc-new-week">0</span> this week</div></div>
+            <div><label><svg class="i"><use href="#i-eye"/></svg>Visitors</label><div class="v" id="cc-vis-live">0</div><div class="d"><span id="cc-vis-today">0</span> today &middot; <span id="cc-vis-mob">0</span>% mobile</div></div>
           </section>
-          <!-- small cards -->
-          <section class="g cc-sm">
-            <div class="cc-ico">&#128230;</div><div class="cc-lab">Orders<small>Total placed</small></div>
-            <div class="cc-val"><span id="stat-orders-total">0</span></div>
-            <div class="cc-bar"><i id="cc-b-ord" style="width:0"></i></div>
-            <div class="cc-foot"><span><b id="stat-orders-pending">0</b> pending</span><span><b id="stat-orders-delivered">0</b> delivered</span></div>
-            <span hidden id="stat-orders-cancelled">0</span>
+
+          <section class="card cc-chartc">
+            <div class="cc-head"><div><b id="cc-perf-title">Sales trend</b><small id="cc-perf-sub">Last 7 days</small></div>
+              <div class="cc-seg" id="cc-seg"><button data-m="rev" class="on">Revenue</button><button data-m="ord">Orders</button></div></div>
+            <svg id="cc-chart" viewBox="0 0 640 230"></svg>
           </section>
-          <section class="g cc-sm">
-            <div class="cc-ico">&#127981;</div><div class="cc-lab">Stock<small>Units in shop</small></div>
-            <div class="cc-val"><span id="cc-stock">0</span></div>
-            <div class="cc-bar"><i id="cc-b-stock" style="width:0"></i></div>
-            <div class="cc-foot"><span><b id="cc-low">0</b> low stock</span><span><b id="stat-products">0</b> products</span></div>
-          </section>
-          <section class="g cc-sm">
-            <div class="cc-ico">&#128065;</div><div class="cc-lab">Visitors<small>On the website</small></div>
-            <div class="cc-val"><span id="cc-vis-live">0</span><em>live</em></div>
-            <div class="cc-mini" id="cc-vis-bars"></div>
-            <div class="cc-foot"><span><b id="cc-vis-today">0</b> today</span><span><b id="cc-vis-mob">0</b>% mobile</span></div>
-          </section>
-          <section class="g cc-sm">
-            <div class="cc-ico">&#128666;</div><div class="cc-lab">Delivery team<small>Out for delivery</small></div>
-            <div class="cc-val"><span id="cc-out">0</span></div>
-            <div class="cc-bar"><i id="cc-b-del" style="width:0"></i></div>
-            <div class="cc-foot"><span><b id="cc-boys">0</b> partners</span><span><b id="cc-unassigned">0</b> unassigned</span></div>
-          </section>
-          <!-- lime users -->
-          <section class="g lime cc-users">
-            <div class="cc-ico dark">&#128101;</div><div class="cc-lab">Customers<small>Registered users</small></div>
-            <div class="cc-val"><span id="stat-users">0</span></div>
-            <div class="cc-gauge"><i id="cc-users-new"></i></div>
-            <div class="cc-foot dark"><span><b id="cc-new-today">0</b> new today</span><span><b id="cc-new-week">0</b> this week</span></div>
-          </section>
-          <!-- catalog -->
-          <section class="g cc-cat">
-            <div class="cc-lab">Catalog &amp; marketing</div>
-            <div class="cc-tiles">
-              <div><b id="stat-categories">0</b><small>Categories</small></div>
-              <div><b id="stat-banners">0</b><small>Banners</small></div>
-              <div><b id="cc-coupons">0</b><small>Coupons</small></div>
-              <div><b id="cc-aov">0</b><small>Avg order &#8377;</small></div>
-            </div>
-          </section>
-          <!-- status mix -->
-          <section class="g cc-mix">
-            <div class="cc-lab">Order status<small>All time</small></div>
+
+          <section class="card cc-mixc">
+            <div class="cc-head"><div><b>Order status</b><small>All time</small></div></div>
             <div id="cc-mix"></div>
+            <div class="cc-tot"><span>Total orders</span><b id="stat-orders-total">0</b></div>
+            <span hidden id="stat-orders-pending">0</span><span hidden id="stat-orders-delivered">0</span><span hidden id="stat-orders-cancelled">0</span>
           </section>
-          <!-- quick -->
-          <section class="g cc-quick">
-            <button onclick="ccGo('panel-orders')" title="Orders">&#128230;<span>Orders</span></button>
-            <button onclick="ccGo('panel-products')" title="Products">&#128717;<span>Products</span></button>
-            <button onclick="ccGo('panel-factory')" title="Live Factory">&#127981;<span>Factory</span></button>
-            <button onclick="ccGo('panel-deliveryboys')" title="Delivery Boys">&#128666;<span>Delivery</span></button>
-            <button onclick="ccGo('panel-users')" title="Users">&#128101;<span>Users</span></button>
-          </section>
-          <!-- recent orders -->
-          <section class="g cc-recent">
-            <div class="cc-ttl"><div><b>Recent orders</b><small>Newest first</small></div><button class="cc-link" onclick="ccGo('panel-orders')">View all &rarr;</button></div>
+
+          <section class="card cc-recent">
+            <div class="cc-head"><div><b>Recent orders</b><small>Newest first</small></div><button class="cc-link" onclick="ccGo('panel-orders')">View all <svg class="i" style="width:14px;height:14px"><use href="#i-arrow"/></svg></button></div>
             <div id="cc-recent"></div>
           </section>
-          <!-- stock + top -->
-          <section class="g cc-side">
-            <div class="cc-lab">Needs attention<small>Low stock (5 or less)</small></div>
+
+          <!-- stock + top sellers + delivery grouped in one card -->
+          <section class="card cc-side">
+            <div class="cc-sec">Low stock<small>5 or fewer left</small></div>
             <div id="cc-lowlist"></div>
-            <div class="cc-lab" style="margin-top:16px;">Top sellers<small>Units sold</small></div>
+            <div class="cc-div"></div>
+            <div class="cc-sec">Top sellers<small>Units sold</small></div>
             <div id="cc-top"></div>
+            <div class="cc-div"></div>
+            <div class="cc-sec">Delivery team<small id="cc-boys">0 partners</small></div>
+            <div class="cc-row"><span>Out for delivery</span><span id="cc-out">0</span></div>
+          </section>
+
+          <!-- shortcuts + catalog snapshot -->
+          <section class="card cc-quick">
+            <button onclick="ccGo('panel-orders')"><svg class="i"><use href="#i-box"/></svg>Orders</button>
+            <button onclick="ccGo('panel-products')"><svg class="i"><use href="#i-bag"/></svg>Products</button>
+            <button onclick="ccGo('panel-returns')"><svg class="i"><use href="#i-undo"/></svg>Returns</button>
+            <button onclick="ccGo('panel-deliveryboys')"><svg class="i"><use href="#i-truck"/></svg>Delivery</button>
+            <button onclick="ccGo('panel-users')"><svg class="i"><use href="#i-users"/></svg>Users</button>
+            <div class="cat"><div><b id="stat-products">0</b>Products</div><div><b id="stat-categories">0</b>Categories</div><div><b id="stat-banners">0</b>Banners</div><div><b id="cc-coupons">0</b>Coupons</div></div>
           </section>
         </div>
       </div>
@@ -513,12 +497,29 @@
         <button class="btn btn-outline" id="ban-restore-btn" style="display:none;" onclick="restoreDefaultBanners()">↺ Restore default banners</button>
         <button class="btn btn-primary" onclick="openBannerModal()">+ Add Banner</button>
       </div>
+      <div class="card" id="hero-frame-card">
+        <h3>Banner Frame Size</h3>
+        <p class="hint" style="margin-bottom:12px;">Decide the exact shape (frame) of the banner on laptop and on phone. Every banner photo is shown inside this frame, so what you design is what customers see. Upload a separate photo for each frame inside each banner.</p>
+        <div class="form-grid">
+          <div class="field"><label>💻 Laptop frame (px)</label><div style="display:flex;gap:8px;align-items:center;"><input type="number" id="hf-dw" min="300" max="4000" placeholder="1600"> <span>×</span> <input type="number" id="hf-dh" min="150" max="2000" placeholder="680"></div></div>
+          <div class="field"><label>📱 Mobile frame (px)</label><div style="display:flex;gap:8px;align-items:center;"><input type="number" id="hf-mw" min="300" max="3000" placeholder="900"> <span>×</span> <input type="number" id="hf-mh" min="300" max="3000" placeholder="1100"></div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="hfPreset(1600,680,900,1100)">Recommended</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="hfPreset(1600,520,900,900)">Slim wide + square</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="hfPreset(1600,800,900,1200)">Tall + portrait</button>
+        </div>
+        <div id="hf-prev" style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;"></div>
+        <button class="btn btn-primary" onclick="saveHeroFrame()">Save Frame Size</button>
+        <button class="btn btn-outline" onclick="clearHeroFrame()">Reset to automatic</button>
+        <div class="hint" style="margin-top:10px;">Allowed range: laptop wider than tall (1.2 to 4 : 1), mobile from slightly wide to tall (0.45 to 2 : 1). Leave empty / reset = the old automatic size.</div>
+      </div>
       <div class="card">
         <table>
           <thead><tr><th style="width:60px;">Order</th><th>Banner</th><th>Opens</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="banners-table"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody>
         </table>
-        <div class="hint" style="margin-top:12px;">Tip: BUILT-IN banners can be edited or hidden like your own. If you hide everything, the 3 built-in ones come back so the homepage is never empty. Best photo size: 1600 × 520 px desktop, 900 × 900 px mobile.</div>
+        <div class="hint" style="margin-top:12px;">Tip: BUILT-IN banners can be edited or hidden like your own. If you hide everything, the 3 built-in ones come back so the homepage is never empty. Photo size = the frame you set above (laptop photo and mobile photo are separate).</div>
       </div>
     </div>
 
@@ -539,6 +540,12 @@
           <div class="field"><label>Section Title</label><input id="go-s-title" placeholder="Grand Offer"></div>
           <div class="field"><label>Section Subtitle</label><input id="go-s-subtitle" placeholder="A handpicked drop, unveiled only for our best customers"></div>
         </div>
+        <div class="form-grid" style="margin-top:6px;">
+          <div class="field"><label>Big Word Colour</label><input id="go-s-ghost" type="color" value="#ffffff" style="height:42px;width:90px;padding:4px;"><div class="hint">Colour of the giant word behind the product.</div></div>
+          <div class="field"><label>Button Text</label><input id="go-s-cta" maxlength="20" placeholder="SHOP NOW"></div>
+          <div class="field"><label>Auto-slide (seconds, 0 = off)</label><input id="go-s-auto" type="number" min="0" max="30" step="1" placeholder="0"></div>
+        </div>
+        <label class="checkbox-field" style="margin:6px 0 4px;"><input type="checkbox" id="go-s-tabs" checked> Show word tabs at the top</label>
         <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="go-s-enabled"> Unlock Grand Offer on the homepage</label>
         <div class="hint">Turn this on only when your items are ready — customers will immediately see the live carousel.</div>
         <button class="btn btn-primary" style="margin-top:14px;" onclick="saveGoSettings()">Save Section Settings</button>
@@ -571,12 +578,16 @@
           <div class="field"><label>Entry Button Text</label><input id="wr-s-button" placeholder="Enter the Room"></div>
           <div class="field"><label>Room Style</label>
             <select id="wr-s-theme">
+              <option value="studio">Studio Grey (new rail look)</option>
               <option value="walnut">Walnut &amp; Brass (warm)</option>
               <option value="midnight">Midnight &amp; Silver (cool)</option>
               <option value="crimson">Crimson Locker (bold)</option>
             </select>
           </div>
           <div class="field"><label>Hint Text (shown inside the room)</label><input id="wr-s-hint" placeholder="Drag the rail sideways · tap a garment to pick it up"></div>
+          <div class="field"><label>Tabs at the bottom (comma separated)</label><input id="wr-s-groups" placeholder="Man, Woman"><div class="hint">These become the switcher: Store | Man | Woman. Leave empty for a single rail.</div></div>
+          <div class="field"><label>Wall text (big ghost text)</label><input id="wr-s-wall" placeholder="clothing"><div class="hint">Shows as "man / clothing" on the wall.</div></div>
+          <div class="field"><label>Label &amp; tab colour</label><input id="wr-s-label" type="color" value="#C9B8E8" style="height:42px;width:90px;padding:4px;"><div class="hint">Colour of the name tags and Store/tab buttons (try yellow #FFE600).</div></div>
         </div>
         <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="wr-s-enabled"> Unlock Wardrobe Room on the homepage</label>
         <div class="hint">Turn this on only when at least one garment is ready.</div>
@@ -935,14 +946,32 @@
     <div class="field">
       <label>Banner Photo (desktop)</label>
       <input type="file" id="ban-image-input" accept="image/*" onchange="handleBannerImage(event,'imageUrl')">
-      <div class="hint">Wide photo, 1600 × 520 px works best. Leave blank to use the colours below (built-in banners keep their illustration).</div>
+      <div class="hint" id="ban-dhint">Wide photo in the laptop frame size. Leave blank to use the colours below (built-in banners keep their illustration).</div>
       <div id="ban-image-preview" style="margin-top:10px;"></div>
     </div>
     <div class="field">
       <label>Mobile Photo (optional)</label>
       <input type="file" id="ban-mobile-input" accept="image/*" onchange="handleBannerImage(event,'imageMobile')">
-      <div class="hint">Square or portrait, 900 × 900 px. If empty, the desktop photo is used on phones.</div>
+      <div class="hint" id="ban-mhint">Photo in the mobile frame size. If empty, the laptop photo is used on phones (and may be cropped).</div>
       <div id="ban-mobile-preview" style="margin-top:10px;"></div>
+    </div>
+    <div class="field">
+      <label>Live preview — how the photo sits in each frame</label>
+      <div id="ban-frames" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;"></div>
+    </div>
+    <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="border:1px solid var(--slate-200,#e5e7eb);border-radius:12px;padding:12px;">
+        <label>💻 Laptop photo fit</label>
+        <select id="ban-fitd" onchange="banFrames()"><option value="cover">Fill frame (crop edges)</option><option value="contain">Show whole photo</option></select>
+        <label style="margin-top:8px;display:block;">Focus left ↔ right <b id="ban-pdx-v"></b></label><input type="range" id="ban-pdx" min="0" max="100" value="50" oninput="banFrames()">
+        <label style="display:block;">Focus top ↕ bottom <b id="ban-pdy-v"></b></label><input type="range" id="ban-pdy" min="0" max="100" value="50" oninput="banFrames()">
+      </div>
+      <div style="border:1px solid var(--slate-200,#e5e7eb);border-radius:12px;padding:12px;">
+        <label>📱 Mobile photo fit</label>
+        <select id="ban-fitm" onchange="banFrames()"><option value="cover">Fill frame (crop edges)</option><option value="contain">Show whole photo</option></select>
+        <label style="margin-top:8px;display:block;">Focus left ↔ right <b id="ban-pmx-v"></b></label><input type="range" id="ban-pmx" min="0" max="100" value="50" oninput="banFrames()">
+        <label style="display:block;">Focus top ↕ bottom <b id="ban-pmy-v"></b></label><input type="range" id="ban-pmy" min="0" max="100" value="50" oninput="banFrames()">
+      </div>
     </div>
     <div class="field">
       <label>Background colours <span style="font-weight:400;color:var(--slate-400);">(shown when there is no photo)</span></label>
@@ -996,9 +1025,14 @@
       <select id="go-product-link"><option value="">No product — detail view only</option></select>
       <div class="hint">If selected, "Shop Now" on the detail view takes the customer straight to that product.</div>
     </div>
-    <div class="field"><label>Accent Color (optional)</label><input id="go-accent" type="color" value="#d9b86a" style="height:42px;width:90px;padding:4px;"></div>
+    <div class="form-grid">
+      <div class="field"><label>Big Word (behind product)</label><input id="go-word" maxlength="14" placeholder="e.g. Gold (blank = first word of title)"></div>
+      <div class="field"><label>Order (1 = first)</label><input id="go-order" type="number" min="1" max="99" placeholder="1"></div>
+    </div>
+    <div class="field"><label>Background Colour of this slide</label><input id="go-accent" type="color" value="#c2b0dc" style="height:42px;width:90px;padding:4px;"></div>
     <div class="field">
       <label>Photos (choose from gallery, up to 5)</label>
+      <div class="hint">1st photo = main product (use a transparent PNG / cut-out for best look). Photos 2–5 float around it as decoration.</div>
       <input type="file" id="go-image-input" accept="image/*" multiple onchange="handleGoImages(event)">
       <div id="go-image-preview" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;"></div>
     </div>
@@ -1024,6 +1058,7 @@
     </div>
     <div class="field"><label>Garment Number / Label (optional, printed on the hanger tag)</label><input id="wr-number" placeholder="e.g. 07"></div>
     <div class="field"><label>Position on rail (1 = first)</label><input id="wr-order" type="number" min="1" placeholder="1"></div>
+    <div class="field"><label>Which tab does it belong to?</label><select id="wr-group"></select><div class="hint">"Both / all tabs" shows it on every rail.</div></div>
     <div class="field">
       <label>Link to Product (optional)</label>
       <select id="wr-product-link"><option value="">No product — view only</option></select>
@@ -1210,6 +1245,9 @@
   window.closeModal = function(id){ document.getElementById(id).classList.remove('show'); };
 
   function esc(s){ return (s||'').toString().replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  // only allow real https links / uploaded image data in anything a customer can influence
+  function safeHttps(u){ u = String(u||'').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }
+  function safeImgSrc(u){ u = String(u||''); return (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) || /^https:\/\/[^\s"'<>]+$/i.test(u)) ? u : ''; }
 
   // ============================================================
   // IMAGE HANDLING — photos picked from the device gallery are
@@ -1230,8 +1268,26 @@
           else if(height > maxDim){ width = Math.round(width * (maxDim / height)); height = maxDim; }
           const canvas = document.createElement('canvas');
           canvas.width = width; canvas.height = height;
-          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          // Keep transparency (PNG / WebP / GIF cut-outs) — JPEG would turn it black.
+          let alpha = false;
+          if(/^image\/(png|webp|gif|svg)/.test(file.type || '')){
+            try{
+              const px = ctx.getImageData(0, 0, width, height).data;
+              for(let i = 3; i < px.length; i += 4 * 7){ if(px[i] < 250){ alpha = true; break; } }
+            }catch(_){ alpha = true; }
+          }
+          if(alpha){
+            let out = canvas.toDataURL('image/webp', Math.max(quality, 0.82));
+            if(out.indexOf('data:image/webp') !== 0) out = canvas.toDataURL('image/png');
+            resolve(out);
+          } else {
+            // no transparency: flatten on white (never black) and save as small JPEG
+            const c2 = document.createElement('canvas'); c2.width = width; c2.height = height;
+            const x2 = c2.getContext('2d'); x2.fillStyle = '#fff'; x2.fillRect(0, 0, width, height); x2.drawImage(canvas, 0, 0);
+            resolve(c2.toDataURL('image/jpeg', quality));
+          }
         };
         img.src = e.target.result;
       };
@@ -1560,6 +1616,7 @@
     const w1 = document.getElementById('ban-image-preview'), w2 = document.getElementById('ban-mobile-preview');
     w1.innerHTML = currentBannerImage ? '<div class="img-thumb" style="width:100%;height:110px;"><img src="'+currentBannerImage+'"><button type="button" onclick="removeBannerImage(\'imageUrl\')">✕</button></div>' : '';
     w2.innerHTML = currentBannerMobile ? '<div class="img-thumb" style="width:110px;height:110px;"><img src="'+currentBannerMobile+'"><button type="button" onclick="removeBannerImage(\'imageMobile\')">✕</button></div>' : '';
+    if(window.banFrames) banFrames();
   }
   window.removeBannerImage = function(kind){ if(kind === 'imageMobile') currentBannerMobile = ''; else currentBannerImage = ''; renderBannerImagePreview(); };
   window.handleBannerImage = async function(event, kind){
@@ -1839,6 +1896,49 @@
   const banPath = id => id.indexOf('b:') === 0 ? 'heroDefaults/' + id.slice(2) : 'banners/' + id;
   function fmtT(t){ const parts = String(t || '').split('|').map(x => x.trim()).filter(Boolean); if(parts.length < 2) return esc(parts[0] || ''); return parts.slice(0, -1).map(esc).join('<br>') + '<br><em>' + esc(parts[parts.length - 1]) + '</em>'; }
 
+  // ---- Banner frame (settings/hero) ----
+  let LAST_HERO = {};
+  function heroRatios(){
+    const n = (w,h,lo,hi)=>{ w = Number(w); h = Number(h); return (w >= 100 && h >= 100) ? Math.max(lo, Math.min(hi, w/h)) : 0; };
+    return { d: n(LAST_HERO.deskW, LAST_HERO.deskH, 1.2, 4) || 2.35, m: n(LAST_HERO.mobW, LAST_HERO.mobH, 0.45, 2) || 1 };
+  }
+  function frameBoxes(d, m, imgD, imgM, o){
+    o = o || {};
+    const box = (label, w, ratio, img, fit, pos)=> '<div><div style="font-size:11px;color:var(--slate-500,#64748b);margin-bottom:4px;">' + label + '</div><div style="width:' + w + 'px;aspect-ratio:' + ratio.toFixed(3) + ';border-radius:10px;overflow:hidden;background:#111 ' + (img ? 'url(' + img + ')' : '') + ';background-repeat:no-repeat;background-size:' + (fit === 'contain' ? 'contain' : 'cover') + ';background-position:' + pos + ';border:1px solid rgba(0,0,0,.15);display:grid;place-items:center;color:#888;font-size:11px;">' + (img ? '' : 'no photo') + '</div></div>';
+    return box('💻 Laptop', 300, d, imgD, o.fd, o.pd || '50% 50%') + box('📱 Mobile', 130, m, imgM || imgD, o.fm, o.pm || '50% 50%');
+  }
+  window.hfPreset = function(a,b,c,d){ document.getElementById('hf-dw').value = a; document.getElementById('hf-dh').value = b; document.getElementById('hf-mw').value = c; document.getElementById('hf-mh').value = d; hfPrev(); };
+  function hfPrev(){
+    const g = id => document.getElementById(id).value;
+    const save = LAST_HERO; LAST_HERO = { deskW: g('hf-dw'), deskH: g('hf-dh'), mobW: g('hf-mw'), mobH: g('hf-mh') };
+    const r = heroRatios(); LAST_HERO = save;
+    document.getElementById('hf-prev').innerHTML = frameBoxes(r.d, r.m, '', '', {});
+  }
+  ['hf-dw','hf-dh','hf-mw','hf-mh'].forEach(id => document.addEventListener('input', e=>{ if(e.target && e.target.id === id) hfPrev(); }));
+  window.saveHeroFrame = async function(){
+    const v = id => parseInt(document.getElementById(id).value) || 0;
+    const o = { deskW: v('hf-dw'), deskH: v('hf-dh'), mobW: v('hf-mw'), mobH: v('hf-mh') };
+    if(!(o.deskW >= 300 && o.deskH >= 150 && o.mobW >= 300 && o.mobH >= 300)){ toast('Enter all four sizes (laptop and mobile)', 'error'); return; }
+    const rd = o.deskW / o.deskH, rm = o.mobW / o.mobH;
+    if(rd < 1.2 || rd > 4){ toast('Laptop frame should be wider than tall (ratio 1.2 to 4)', 'error'); return; }
+    if(rm < 0.45 || rm > 2){ toast('Mobile frame ratio must be between 0.45 and 2', 'error'); return; }
+    try{ await set(ref(db, 'settings/hero'), o); toast('Banner frame saved — live on the website', 'success'); }
+    catch(err){ toast('Error: ' + err.message, 'error'); }
+  };
+  window.clearHeroFrame = async function(){
+    if(!confirm('Go back to the automatic banner size?')) return;
+    try{ await remove(ref(db, 'settings/hero')); toast('Banner frame reset'); } catch(err){ toast('Error: ' + err.message, 'error'); }
+  };
+  window.banFrames = function(){
+    const g = id => document.getElementById(id).value;
+    ['pdx','pdy','pmx','pmy'].forEach(k => { const el = document.getElementById('ban-' + k + '-v'); if(el) el.textContent = g('ban-' + k) + '%'; });
+    const r = heroRatios();
+    const el = document.getElementById('ban-frames'); if(!el) return;
+    el.innerHTML = frameBoxes(r.d, r.m, currentBannerImage, currentBannerMobile, { fd: g('ban-fitd'), fm: g('ban-fitm'), pd: g('ban-pdx') + '% ' + g('ban-pdy') + '%', pm: g('ban-pmx') + '% ' + g('ban-pmy') + '%' });
+    const dh = document.getElementById('ban-dhint'), mh = document.getElementById('ban-mhint');
+    if(LAST_HERO.deskW && dh) dh.textContent = 'Use a photo of ' + LAST_HERO.deskW + ' × ' + LAST_HERO.deskH + ' px (laptop frame).';
+    if(LAST_HERO.mobW && mh) mh.textContent = 'Use a photo of ' + LAST_HERO.mobW + ' × ' + LAST_HERO.mobH + ' px (mobile frame). If empty, the laptop photo is used on phones and may be cropped.';
+  };
   window.banPreview = function(){
     const el = document.getElementById('ban-prev'); if(!el) return;
     const c = ['ban-c1','ban-c2','ban-c3'].map(i => document.getElementById(i).value);
@@ -1885,6 +1985,10 @@
     const dc = builtin ? HB_DEF[key].c : BAN_PRESETS[5];
     document.getElementById('ban-c1').value = b.c1 || dc[0]; document.getElementById('ban-c2').value = b.c2 || dc[1]; document.getElementById('ban-c3').value = b.c3 || dc[2];
     currentBannerImage = b.imageUrl || ''; currentBannerMobile = b.imageMobile || '';
+    const sv = (id,v)=>{ document.getElementById(id).value = v; };
+    sv('ban-fitd', b.fitD === 'contain' ? 'contain' : 'cover'); sv('ban-fitm', (b.fitM || b.fitD) === 'contain' ? 'contain' : 'cover');
+    const pc = v => (v === undefined || v === null || v === '' || !isFinite(Number(v))) ? 50 : Math.max(0, Math.min(100, Number(v)));
+    sv('ban-pdx', pc(b.posDX)); sv('ban-pdy', pc(b.posDY)); sv('ban-pmx', pc(b.posMX)); sv('ban-pmy', pc(b.posMY));
     banLinkUI(); renderBannerImagePreview(); banPreview();
     document.getElementById('banner-modal-overlay').classList.add('show');
   };
@@ -1918,6 +2022,10 @@
       linkUrl: lt === 'url' ? url : null,
       imageUrl: currentBannerImage,
       imageMobile: currentBannerMobile,
+      fitD: document.getElementById('ban-fitd').value === 'contain' ? 'contain' : 'cover',
+      fitM: document.getElementById('ban-fitm').value === 'contain' ? 'contain' : 'cover',
+      posDX: +document.getElementById('ban-pdx').value, posDY: +document.getElementById('ban-pdy').value,
+      posMX: +document.getElementById('ban-pmx').value, posMY: +document.getElementById('ban-pmy').value,
       c1: document.getElementById('ban-c1').value, c2: document.getElementById('ban-c2').value, c3: document.getElementById('ban-c3').value,
       order: Math.max(1, parseInt(document.getElementById('ban-order').value) || 1),
       active: document.getElementById('ban-active').value === '1',
@@ -2011,12 +2119,16 @@
       document.getElementById('go-description').value = it.description || '';
       document.getElementById('go-price').value = it.price || '';
       document.getElementById('go-product-link').value = it.linkedProductId || '';
-      document.getElementById('go-accent').value = it.accent || '#d9b86a';
+      document.getElementById('go-accent').value = it.accent || '#c2b0dc';
+      document.getElementById('go-word').value = it.word || '';
+      document.getElementById('go-order').value = it.order || '';
       currentGoImages = (it.images || []).slice();
     } else {
       ['go-title','go-subtitle','go-description','go-price'].forEach(i => document.getElementById(i).value = '');
       document.getElementById('go-product-link').value = '';
-      document.getElementById('go-accent').value = '#d9b86a';
+      document.getElementById('go-accent').value = '#c2b0dc';
+      document.getElementById('go-word').value = '';
+      document.getElementById('go-order').value = '';
     }
     renderGoImagePreview();
     document.getElementById('goitem-modal-overlay').classList.add('show');
@@ -2032,7 +2144,9 @@
       description: document.getElementById('go-description').value.trim(),
       price: document.getElementById('go-price').value.trim(),
       linkedProductId: document.getElementById('go-product-link').value || null,
-      accent: document.getElementById('go-accent').value || '#d9b86a',
+      accent: document.getElementById('go-accent').value || '#c2b0dc',
+      word: document.getElementById('go-word').value.trim().slice(0,14),
+      order: Math.max(0, Math.min(99, parseInt(document.getElementById('go-order').value) || 0)),
       images: currentGoImages
     };
     const editId = document.getElementById('go-edit-id').value;
@@ -2053,7 +2167,7 @@
   function renderGoTable(){
     const items = LAST_GRANDOFFER.items || {};
     const tbody = document.getElementById('grandoffer-table');
-    const ids = Object.keys(items);
+    const ids = Object.keys(items).sort((a,b)=> (Number(items[a].order)||0) - (Number(items[b].order)||0));
     if(ids.length === 0){
       tbody.innerHTML = '<tr><td colspan="5" class="empty-row">No Grand Offer items yet — add one, then unlock the section above.</td></tr>';
       return;
@@ -2501,6 +2615,10 @@
     document.getElementById('wr-details').value = (it.details || []).map(d => d.k + ': ' + d.v).join('\n');
     document.getElementById('wr-number').value = it.number || '';
     document.getElementById('wr-order').value = it.order || '';
+    { const gs = String((LAST_WARDROBE.groups == null ? 'Man, Woman' : LAST_WARDROBE.groups)).split(',').map(x=>x.trim()).filter(Boolean);
+      const gsel = document.getElementById('wr-group');
+      gsel.innerHTML = '<option value="">Both / all tabs</option>' + gs.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+      gsel.value = it.group || ''; }
     document.getElementById('wr-product-link').value = it.linkedProductId || '';
     document.getElementById('wr-accent').value = it.accent || '#c9a45c';
     wrFront = it.front || ''; wrBack = it.back || '';
@@ -2523,6 +2641,7 @@
       details,
       number: document.getElementById('wr-number').value.trim(),
       order: parseInt(document.getElementById('wr-order').value) || 999,
+      group: document.getElementById('wr-group').value || '',
       linkedProductId: document.getElementById('wr-product-link').value || null,
       accent: document.getElementById('wr-accent').value || '#c9a45c',
       front: wrFront,
@@ -2550,7 +2669,7 @@
       const it = items[id];
       return '<tr><td>'+(it.order||'—')+'</td>' +
         '<td>'+(it.front ? '<img src="'+it.front+'" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">' : '—')+'</td>' +
-        '<td>'+esc(it.name)+'</td><td>'+esc(it.price||'—')+'</td>' +
+        '<td>'+esc(it.name)+(it.group ? ' <span class="hint">· '+esc(it.group)+'</span>' : '')+'</td><td>'+esc(it.price||'—')+'</td>' +
         '<td>'+(it.back ? 'Yes' : '<span style="color:var(--slate-400);">No</span>')+'</td>' +
         '<td><button class="btn btn-outline btn-sm" onclick="openWrItemModal(\''+id+'\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteWrItem(\''+id+'\')">Delete</button></td></tr>';
     }).join('');
@@ -2563,6 +2682,9 @@
         set(ref(db,'settings/wardrobe/subtitle'), g('wr-s-subtitle')),
         set(ref(db,'settings/wardrobe/button'), g('wr-s-button') || 'Enter the Room'),
         set(ref(db,'settings/wardrobe/hint'), g('wr-s-hint')),
+        set(ref(db,'settings/wardrobe/groups'), g('wr-s-groups').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).join(', ')),
+        set(ref(db,'settings/wardrobe/wallText'), g('wr-s-wall') || 'clothing'),
+        set(ref(db,'settings/wardrobe/labelColor'), document.getElementById('wr-s-label').value || '#C9B8E8'),
         set(ref(db,'settings/wardrobe/theme'), document.getElementById('wr-s-theme').value),
         set(ref(db,'settings/wardrobe/enabled'), document.getElementById('wr-s-enabled').checked)
       ]);
@@ -2707,7 +2829,7 @@
   // ============================================================
   // COMMAND CENTER — live dashboard built from data already loaded
   // ============================================================
-  let CC_RANGE = 7;
+  let CC_RANGE = 7, CC_METRIC = 'rev';
   const CC_COL = { Pending:'#f5b73b', Confirmed:'#4f9dff', Packing:'#a78bfa', Hold:'#ff8a6b', Delivered:'#a4e22c', Cancelled:'#e5534b' };
   window.ccGo = function(id){ const b = document.querySelector('.nav-item[data-panel="'+id+'"]'); showPanel(id, b); };
   function ccDay(ts){ const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
@@ -2735,89 +2857,88 @@
     const live = orders.filter(o => o.orderStatus !== 'Cancelled');
     const today = ccDay(Date.now()), DAY = 86400000;
     const rev = a => a.reduce((s,o)=> s + (Number(o.total)||0), 0);
-    const tOrders = live.filter(o => ccDay(o.createdAt||0) === today);
-    ccTween('cc-rev-today', rev(tOrders)); ccSet('cc-ord-today', tOrders.length);
     { const em = (document.getElementById('sb-user-email')||{}).textContent || ''; ccSet('cc-admin', em && em !== '—' ? em.split('@')[0] : 'Admin'); }
-
-    // 14-day wave + last 7 day bars
-    const days14 = []; for(let i=13;i>=0;i--) days14.push(today - i*DAY);
-    const rByDay = days14.map(d => rev(live.filter(o => ccDay(o.createdAt||0) === d)));
-    const pts = ccLine(rByDay, 400, 70, 8), path = ccSmooth(pts);
-    document.getElementById('cc-wave').innerHTML = '<defs><linearGradient id="ccw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a4e22c" stop-opacity=".35"/><stop offset="1" stop-color="#a4e22c" stop-opacity="0"/></linearGradient></defs>' +
-      (path ? '<path d="'+path+' L400,70 L0,70 Z" fill="url(#ccw)"/><path d="'+path+'" fill="none" stroke="#a4e22c" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' : '');
-    const last7 = days14.slice(7), oBy = last7.map(d => live.filter(o => ccDay(o.createdAt||0) === d).length), omx = Math.max.apply(null, oBy.concat([1]));
-    document.getElementById('cc-days').innerHTML = last7.map((d,i)=> '<div class="' + (i===6?'t':'') + '"><i style="height:' + Math.max(6, oBy[i]/omx*44) + 'px" title="' + oBy[i] + ' orders"></i>' + 'SMTWTFS'[new Date(d).getDay()] + '</div>').join('');
-
-    // performance card
-    const from = today - (CC_RANGE-1)*DAY, inR = orders.filter(o => ccDay(o.createdAt||0) >= from), inRL = inR.filter(o => o.orderStatus !== 'Cancelled');
-    const dlv = inR.filter(o => o.orderStatus === 'Delivered').length;
-    ccSet('cc-perf-rate', inR.length ? Math.round(dlv / inR.length * 100) : 0); ccSet('cc-perf-rev', ccFmt(rev(inRL))); ccSet('cc-perf-ord', inR.length);
-    ccSet('cc-perf-sub', CC_RANGE === 1 ? 'Today' : 'Last ' + CC_RANGE + ' days');
     document.querySelectorAll('#cc-pills button').forEach(b => b.classList.toggle('on', Number(b.dataset.r) === CC_RANGE));
-    const nb = CC_RANGE === 1 ? 12 : CC_RANGE, series = [];
-    if(CC_RANGE === 1){ for(let h=0;h<12;h++){ const a = Date.now() - (11-h)*3600000; series.push(inRL.filter(o => (o.createdAt||0) >= a && (o.createdAt||0) < a + 3600000).length); } }
-    else for(let i=0;i<nb;i++){ const d = today - (nb-1-i)*DAY; series.push(inRL.filter(o => ccDay(o.createdAt||0) === d).length); }
-    const cp = ccLine(series, 400, 120, 10), cpath = ccSmooth(cp);
-    document.getElementById('cc-chart').innerHTML = (cpath ? '<path d="'+cpath+' L400,120 L0,120 Z" fill="rgba(12,23,6,.12)"/><path d="'+cpath+'" fill="none" stroke="#0c1706" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' : '') +
-      cp.map(p => '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" fill="#0c1706"/>').join('');
+    document.querySelectorAll('#cc-seg button').forEach(b => b.classList.toggle('on', b.dataset.m === CC_METRIC));
 
-    // orders card
-    const pend = orders.filter(o => o.orderStatus === 'Pending').length, done = orders.filter(o => o.orderStatus === 'Delivered').length, canc = orders.filter(o => o.orderStatus === 'Cancelled').length;
-    ccTween('stat-orders-total', orders.length); ccSet('stat-orders-pending', pend); ccSet('stat-orders-delivered', done); ccSet('stat-orders-cancelled', canc);
-    document.getElementById('cc-b-ord').style.width = (orders.length ? done / orders.length * 100 : 0) + '%';
+    // ---- selected range vs previous range
+    const span = CC_RANGE * DAY, from = today - (CC_RANGE-1)*DAY, pFrom = from - span;
+    const inR = orders.filter(o => (o.createdAt||0) >= from), prR = orders.filter(o => (o.createdAt||0) >= pFrom && (o.createdAt||0) < from);
+    const inRL = inR.filter(o => o.orderStatus !== 'Cancelled'), prRL = prR.filter(o => o.orderStatus !== 'Cancelled');
+    const delta = (cur, prev, el) => { const e = document.getElementById(el); if(!e) return;
+      if(!prev){ e.className = 'd'; e.textContent = cur ? 'New this period' : 'No data yet'; return; }
+      const p = Math.round((cur - prev) / prev * 100); e.className = 'd ' + (p >= 0 ? 'up' : 'dn'); e.textContent = (p >= 0 ? '+' : '') + p + '% vs previous'; };
+    const aov = a => a.length ? rev(a) / a.length : 0;
+    const dRate = a => a.length ? Math.round(a.filter(o => o.orderStatus === 'Delivered').length / a.length * 100) : 0;
+    ccSet('cc-k-rev', '₹' + ccFmt(rev(inRL))); delta(rev(inRL), rev(prRL), 'cc-k-rev-d');
+    ccSet('cc-k-ord', inR.length); delta(inR.length, prR.length, 'cc-k-ord-d');
+    ccSet('cc-k-aov', '₹' + ccFmt(aov(inRL))); delta(aov(inRL), aov(prRL), 'cc-k-aov-d');
+    ccSet('cc-k-dlv', dRate(inR) + '%'); { const e = document.getElementById('cc-k-dlv-d'); if(e){ e.className = 'd'; e.textContent = inR.filter(o => o.orderStatus === 'Delivered').length + ' of ' + inR.length + ' orders'; } }
+    ccSet('cc-perf-sub', CC_RANGE === 1 ? 'Today, by hour' : 'Last ' + CC_RANGE + ' days');
 
-    // stock
-    const P = PRODUCTS || {}, pids = Object.keys(P), stockOf = id => fxStockOf(P[id]);
-    const totalStock = pids.reduce((s,id)=> s + stockOf(id), 0), lowIds = pids.filter(id => stockOf(id) <= 5);
-    ccTween('cc-stock', totalStock); ccSet('cc-low', lowIds.length); ccSet('stat-products', pids.length);
-    document.getElementById('cc-b-stock').style.width = (pids.length ? (pids.length - lowIds.length) / pids.length * 100 : 0) + '%';
+    // ---- chart (flat line, gridlines, labelled axes)
+    const nb = CC_RANGE === 1 ? 12 : CC_RANGE, series = [], labels = [];
+    if(CC_RANGE === 1){ for(let h=0;h<12;h++){ const a = Date.now() - (11-h)*3600000, b = a + 3600000, s = inRL.filter(o => (o.createdAt||0) >= a && (o.createdAt||0) < b); series.push(CC_METRIC === 'rev' ? rev(s) : s.length); labels.push(new Date(b).getHours() + ':00'); } }
+    else for(let i=0;i<nb;i++){ const d = today - (nb-1-i)*DAY, s = inRL.filter(o => ccDay(o.createdAt||0) === d); series.push(CC_METRIC === 'rev' ? rev(s) : s.length); const dt = new Date(d); labels.push(CC_RANGE <= 7 ? 'SMTWTFS'[dt.getDay()] + ' ' + dt.getDate() : String(dt.getDate())); }
+    const cEl = document.getElementById('cc-chart'), W = Math.max(320, Math.round(cEl.getBoundingClientRect().width || 640)), H = 230, L = 44, B = 24, T = 12, mx = Math.max.apply(null, series.concat([1]));
+    const ymax = Math.max(4, Math.ceil(mx / 4) * 4);
+    const xs = i => nb === 1 ? (L + W) / 2 : L + i * ((W - L - 26) / (nb - 1)), ys = v => H - B - (v / ymax) * (H - B - T);
+    let g = '';
+    for(let k=0;k<=4;k++){ const v = ymax / 4 * k, y = ys(v); g += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#222a31" stroke-width="1"/><text x="' + (L-8) + '" y="' + (y+3) + '" text-anchor="end">' + (CC_METRIC === 'rev' && v >= 1000 ? (v/1000) + 'k' : Math.round(v)) + '</text>'; }
+    const step = nb > 14 ? 5 : 1;
+    labels.forEach((t,i)=>{ if(i % step === 0 || i === nb-1) g += '<text x="' + xs(i) + '" y="' + (H-6) + '" text-anchor="middle">' + t + '</text>'; });
+    const pts = series.map((v,i)=> xs(i) + ',' + ys(v)).join(' ');
+    g += '<polygon points="' + xs(0) + ',' + ys(0) + ' ' + pts + ' ' + xs(nb-1) + ',' + ys(0) + '" fill="rgba(164,226,44,.10)"/>';
+    g += '<polyline points="' + pts + '" fill="none" stroke="#a4e22c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    if(nb <= 14) g += series.map((v,i)=> '<circle cx="' + xs(i) + '" cy="' + ys(v) + '" r="3.5" fill="#0b0e10" stroke="#a4e22c" stroke-width="2"><title>' + labels[i] + ': ' + (CC_METRIC === 'rev' ? '₹' + ccFmt(v) : v + ' orders') + '</title></circle>').join('');
+    cEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H); cEl.innerHTML = g;
 
-    // visitors
-    const nowT = Date.now(), liveV = Object.values(FX_VIS_LIVE || {}).filter(v => v && nowT - (v.t||0) < 70000);
-    const key = t => new Date(t - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const vDay = days14.slice(7).map(d => Object.keys((FX_VIS_DAILY || {})[key(d + 43200000)] || {}).length), vmx = Math.max.apply(null, vDay.concat([1]));
-    ccSet('cc-vis-live', liveV.length); ccSet('cc-live-n', liveV.length); ccSet('cc-vis-today', vDay[6]);
-    ccSet('cc-vis-mob', liveV.length ? Math.round(liveV.filter(v => v.m).length / liveV.length * 100) : 0);
-    document.getElementById('cc-vis-bars').innerHTML = vDay.map((n,i)=> '<i class="' + (i===6?'t':'') + '" style="height:' + Math.max(4, n/vmx*26) + 'px" title="' + n + ' visitors"></i>').join('');
-
-    // delivery team
-    const boys = Object.keys(DB_BOYS || {}), activeBoys = boys.filter(id => DB_BOYS[id].active);
-    const out = orders.filter(o => o.assignedTo && o.orderStatus !== 'Delivered' && o.orderStatus !== 'Cancelled');
+    // ---- needs attention
+    const pend = orders.filter(o => o.orderStatus === 'Pending').length;
+    const upi = orders.filter(o => o.paymentMethod === 'UPI' && /verification/i.test(o.paymentStatus || '')).length;
+    const retN = Object.values(typeof ALL_RETURNS !== 'undefined' ? (ALL_RETURNS || {}) : {}).filter(r => r.status === 'Pending').length;
     const unassigned = orders.filter(o => !o.assignedTo && ['Pending','Confirmed','Packing'].includes(o.orderStatus)).length;
-    ccSet('cc-out', out.length); ccSet('cc-boys', activeBoys.length); ccSet('cc-unassigned', unassigned);
-    const handled = out.length + unassigned; document.getElementById('cc-b-del').style.width = (handled ? out.length / handled * 100 : 0) + '%';
+    const P = PRODUCTS || {}, pids = Object.keys(P), stockOf = id => fxStockOf(P[id]), lowIds = pids.filter(id => stockOf(id) <= 5);
+    [['cc-a-pend',pend],['cc-a-upi',upi],['cc-a-ret',retN],['cc-unassigned',unassigned],['cc-low',lowIds.length]].forEach(([id,n])=>{ ccSet(id, n); const b = document.getElementById(id); if(b && b.closest('button')) b.closest('button').classList.toggle('hot', n > 0); });
 
-    // users
+    // ---- visitors / delivery / customers
+    const nowT = Date.now(), liveV = Object.values(FX_VIS_LIVE || {}).filter(v => v && nowT - (v.t||0) < 130000);
+    const key = t => new Date(t - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+    ccSet('cc-vis-live', liveV.length); ccSet('cc-live-n', liveV.length);
+    ccSet('cc-vis-today', Object.keys((FX_VIS_DAILY || {})[key(today + 43200000)] || {}).length);
+    ccSet('cc-vis-mob', liveV.length ? Math.round(liveV.filter(v => v.m).length / liveV.length * 100) : 0);
+    const boys = Object.keys(DB_BOYS || {}), activeBoys = boys.filter(id => DB_BOYS[id].active);
+    ccSet('cc-out', orders.filter(o => o.assignedTo && o.orderStatus !== 'Delivered' && o.orderStatus !== 'Cancelled').length); ccSet('cc-boys', activeBoys.length + (activeBoys.length === 1 ? ' partner' : ' partners'));
     const U = ALL_USERS || {}, uids = Object.keys(U), wk = today - 6*DAY;
-    const nToday = uids.filter(id => (U[id].createdAt||0) >= today).length, nWeek = uids.filter(id => (U[id].createdAt||0) >= wk).length;
-    ccTween('stat-users', uids.length); ccSet('cc-new-today', nToday); ccSet('cc-new-week', nWeek);
-    document.getElementById('cc-users-new').style.width = (uids.length ? Math.min(100, nWeek / uids.length * 100) : 0) + '%';
+    ccTween('stat-users', uids.length); ccSet('cc-new-today', uids.filter(id => (U[id].createdAt||0) >= today).length); ccSet('cc-new-week', uids.filter(id => (U[id].createdAt||0) >= wk).length);
 
-    // catalog
-    ccSet('stat-categories', Object.keys(CATEGORIES || {}).length); ccSet('stat-banners', allBannerRows().filter(r => r.active !== false).length);
-    ccSet('cc-coupons', Object.keys(ALL_COUPONS || {}).length); ccSet('cc-aov', live.length ? ccFmt(rev(live) / live.length) : 0);
-
-    // status mix
+    // ---- catalog snapshot, status counts (hidden compat ids)
+    ccSet('stat-products', pids.length); ccSet('stat-categories', Object.keys(CATEGORIES || {}).length);
+    ccSet('stat-banners', allBannerRows().filter(r => r.active !== false).length); ccSet('cc-coupons', Object.keys(ALL_COUPONS || {}).length);
+    const done = orders.filter(o => o.orderStatus === 'Delivered').length, canc = orders.filter(o => o.orderStatus === 'Cancelled').length;
+    ccTween('stat-orders-total', orders.length); ccSet('stat-orders-pending', pend); ccSet('stat-orders-delivered', done); ccSet('stat-orders-cancelled', canc);
     const mix = {}; orders.forEach(o => { const k = o.orderStatus || 'Pending'; mix[k] = (mix[k]||0) + 1; });
     document.getElementById('cc-mix').innerHTML = STATUS_OPTIONS.map(k => '<div class="cc-mixrow"><span>' + k + '</span><div><i style="width:' + (orders.length ? (mix[k]||0)/orders.length*100 : 0) + '%;background:' + CC_COL[k] + '"></i></div><b>' + (mix[k]||0) + '</b></div>').join('');
 
-    // recent orders
+    // ---- recent orders
     const rec = orders.sort((a,b)=> (b.createdAt||0) - (a.createdAt||0)).slice(0,6);
     document.getElementById('cc-recent').innerHTML = rec.length ? rec.map(o => {
       const c = CC_COL[o.orderStatus] || CC_COL.Pending, mins = Math.max(0, Math.round((Date.now() - (o.createdAt||0))/60000));
       const ago = mins < 60 ? mins + 'm ago' : mins < 1440 ? Math.round(mins/60) + 'h ago' : Math.round(mins/1440) + 'd ago';
-      return '<div class="cc-ord"><div><b>#' + esc(o.orderNumber || o.id) + '</b> &middot; ' + esc(o.userName || (o.address && o.address.name) || 'Customer') + '<small>' + ago + (o.assignedName ? ' &middot; &#128666; ' + esc(o.assignedName) : '') + '</small></div><span class="amt">&#8377;' + ccFmt(o.total||0) + '</span><span class="cc-chip" style="background:' + c + '26;color:' + c + '">' + esc(o.orderStatus || 'Pending') + '</span></div>';
+      return '<div class="cc-ord"><div><b>#' + esc(o.orderNumber || o.id) + '</b> &middot; ' + esc(o.userName || (o.address && o.address.name) || 'Customer') + '<small>' + ago + (o.assignedName ? ' &middot; ' + esc(o.assignedName) : '') + '</small></div><span class="amt">₹' + ccFmt(o.total||0) + '</span><span class="cc-st" style="color:' + c + '"><i style="background:' + c + '"></i>' + esc(o.orderStatus || 'Pending') + '</span></div>';
     }).join('') : '<div class="cc-empty">No orders yet. New orders will appear here live.</div>';
 
-    // low stock + top sellers
-    const lows = lowIds.sort((a,b)=> stockOf(a) - stockOf(b)).slice(0,5);
-    document.getElementById('cc-lowlist').innerHTML = lows.length ? lows.map(id => '<div class="cc-row"><span>' + esc(P[id].name || 'Item') + '</span><span class="low">' + stockOf(id) + ' left</span></div>').join('') : '<div class="cc-row"><span>Everything is well stocked</span><span class="ok">&#10003;</span></div>';
+    // ---- low stock + top sellers
+    const lows = lowIds.sort((a,b)=> stockOf(a) - stockOf(b)).slice(0,4);
+    document.getElementById('cc-lowlist').innerHTML = lows.length ? lows.map(id => '<div class="cc-row"><span>' + esc(P[id].name || 'Item') + '</span><span class="low">' + stockOf(id) + ' left</span></div>').join('') : '<div class="cc-row"><span>Everything is well stocked</span><span class="ok">OK</span></div>';
     const sold = {}; live.forEach(o => (o.items||[]).forEach(i => { sold[i.name] = (sold[i.name]||0) + (Number(i.qty)||1); }));
     const top = Object.keys(sold).sort((a,b)=> sold[b] - sold[a]).slice(0,4);
     document.getElementById('cc-top').innerHTML = top.length ? top.map(n => '<div class="cc-row"><span>' + esc(n) + '</span><span class="ok">' + sold[n] + '</span></div>').join('') : '<div class="cc-empty">Sales will show here.</div>';
   };
   document.getElementById('cc-pills').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; CC_RANGE = Number(b.dataset.r); ccRender(); });
-  setInterval(ccRender, 2000);
+  document.getElementById('cc-seg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; CC_METRIC = b.dataset.m; ccRender(); });
+  document.getElementById('cc-att').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(b) ccGo(b.dataset.go); });
+  setInterval(ccRender, 5000);
   setTimeout(ccRender, 600);
 
 
@@ -2854,6 +2975,10 @@
       title: document.getElementById('go-s-title').value.trim() || 'Grand Offer',
       subtitle: document.getElementById('go-s-subtitle').value.trim(),
       enabled: document.getElementById('go-s-enabled').checked,
+      ghostColor: document.getElementById('go-s-ghost').value || '#ffffff',
+      ctaText: document.getElementById('go-s-cta').value.trim().slice(0,20) || 'SHOP NOW',
+      autoplay: Math.max(0, Math.min(30, parseInt(document.getElementById('go-s-auto').value) || 0)),
+      showTabs: document.getElementById('go-s-tabs').checked,
       items: LAST_GRANDOFFER.items || {}
     };
     try{ await set(ref(db, 'grandOffer'), data); toast('Grand Offer settings saved', 'success'); }
@@ -3100,9 +3225,9 @@
     const r = ALL_RETURNS[id]; if(!r) return; RET_OPEN = id;
     const o = ALL_ORDERS[r.orderId] || {};
     const its = (r.items || []).map(i => '<li>' + esc(i.name) + (i.variantLabel ? ' (' + esc(i.variantLabel) + ')' : '') + ' × ' + i.qty + ' — ₹' + Number(i.price * i.qty).toLocaleString('en-IN') + '</li>').join('');
-    const ph = (r.photos || []).map(p => '<a href="' + p + '" target="_blank" rel="noopener"><img src="' + p + '" style="width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid #ddd;"></a>').join('');
+    const ph = (r.photos || []).map(safeImgSrc).filter(Boolean).map(p => '<a href="' + esc(p) + '" target="_blank" rel="noopener"><img src="' + esc(p) + '" style="width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid #ddd;"></a>').join('');
     const needsVid = ['damaged', 'wrong', 'defective', 'missing'].includes(r.reason);
-    const vid = r.videoUrl ? (isVideoFile(r.videoUrl) ? '<video controls preload="metadata" style="width:100%;max-height:340px;border-radius:12px;background:#000;" src="' + esc(r.videoUrl) + '"></video><div class="hint" style="margin-top:4px;"><a href="' + esc(r.videoUrl) + '" target="_blank" rel="noopener">Open video in new tab ↗</a></div>' : '<a class="btn btn-outline btn-sm" href="' + esc(r.videoUrl) + '" target="_blank" rel="noopener">▶ Open customer video link ↗</a>') : '<div style="background:#FBEAE8;color:#a3271e;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;">⚠ No unboxing video provided' + (needsVid ? ' — this reason normally needs one.' : '.') + '</div>';
+    const vid = safeHttps(r.videoUrl) ? (isVideoFile(r.videoUrl) ? '<video controls preload="metadata" style="width:100%;max-height:340px;border-radius:12px;background:#000;" src="' + esc(r.videoUrl) + '"></video><div class="hint" style="margin-top:4px;"><a href="' + esc(r.videoUrl) + '" target="_blank" rel="noopener">Open video in new tab ↗</a></div>' : '<a class="btn btn-outline btn-sm" href="' + esc(r.videoUrl) + '" target="_blank" rel="noopener">▶ Open customer video link ↗</a>') : '<div style="background:#FBEAE8;color:#a3271e;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;">⚠ No unboxing video provided' + (needsVid ? ' — this reason normally needs one.' : '.') + '</div>';
     const hist = (r.statusHistory || []).map(h => esc(h.status) + ' · ' + new Date(h.at).toLocaleString('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' })).join(' → ');
     document.getElementById('ret-modal-title').textContent = (r.type === 'Replace' ? 'Replacement' : 'Return') + ' · Order #' + (r.orderNumber || '');
     document.getElementById('ret-modal-body').innerHTML =
@@ -3551,11 +3676,21 @@
     onValue(ref(db, 'banners'), snap=>{ LAST_BANNERS = snap.exists() ? snap.val() : {}; renderBannersTable(); });
     onValue(ref(db, 'heroDefaults'), snap=>{ LAST_HD = snap.exists() ? snap.val() : {}; renderBannersTable(); }, ()=>{});
     onValue(ref(db, 'paymentIssues'), snap => renderPayIssues(snap.exists() ? snap.val() : {}), () => {});
+    onValue(ref(db, 'settings/hero'), snap=>{
+      LAST_HERO = snap.exists() ? snap.val() : {};
+      const sv = (id,v)=>{ const el = document.getElementById(id); if(el && document.activeElement !== el) el.value = v || ''; };
+      sv('hf-dw', LAST_HERO.deskW); sv('hf-dh', LAST_HERO.deskH); sv('hf-mw', LAST_HERO.mobW); sv('hf-mh', LAST_HERO.mobH);
+      hfPrev();
+    }, ()=>{});
     onValue(ref(db, 'grandOffer'), snap=>{
       LAST_GRANDOFFER = snap.exists() ? snap.val() : {};
       document.getElementById('go-s-title').value = LAST_GRANDOFFER.title || '';
       document.getElementById('go-s-subtitle').value = LAST_GRANDOFFER.subtitle || '';
       document.getElementById('go-s-enabled').checked = !!LAST_GRANDOFFER.enabled;
+      document.getElementById('go-s-ghost').value = LAST_GRANDOFFER.ghostColor || '#ffffff';
+      document.getElementById('go-s-cta').value = LAST_GRANDOFFER.ctaText || '';
+      document.getElementById('go-s-auto').value = LAST_GRANDOFFER.autoplay || 0;
+      document.getElementById('go-s-tabs').checked = LAST_GRANDOFFER.showTabs !== false;
       renderGoTable();
     });
     onValue(ref(db, 'settings/wardrobe'), snap=>{
@@ -3563,7 +3698,9 @@
       const set_ = (id,v)=>{ const el=document.getElementById(id); if(el) el.value = v; };
       set_('wr-s-title', LAST_WARDROBE.title || ''); set_('wr-s-subtitle', LAST_WARDROBE.subtitle || '');
       set_('wr-s-button', LAST_WARDROBE.button || ''); set_('wr-s-hint', LAST_WARDROBE.hint || '');
-      set_('wr-s-theme', LAST_WARDROBE.theme || 'walnut');
+      set_('wr-s-theme', LAST_WARDROBE.theme || 'studio');
+      set_('wr-s-groups', LAST_WARDROBE.groups == null ? 'Man, Woman' : LAST_WARDROBE.groups); set_('wr-s-wall', LAST_WARDROBE.wallText || '');
+      set_('wr-s-label', LAST_WARDROBE.labelColor || '#C9B8E8');
       document.getElementById('wr-s-enabled').checked = !!LAST_WARDROBE.enabled;
       renderWrTable();
     });

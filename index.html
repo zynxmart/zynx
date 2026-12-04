@@ -742,7 +742,8 @@
     .wr-view-pick{grid-template-columns:1fr;grid-template-rows:46% 1fr;padding:70px 16px 16px;gap:10px;}
     .wr-spinbox{max-height:none;} .wr-sheet{max-height:none;padding:20px 18px;} .wr-snum{font-size:38px;} .wr-sheet h4{font-size:22px;}
   }
-  @media (prefers-reduced-motion: reduce){ .wr-sway,.wr-swaywrap,.wr-prev-item{animation:none !important;} .wr-room,.wr-view{transition:none !important;} }
+  @media (prefers-reduced-motion: reduce){ .wr-sway,.wr-swaywrap,.wr-prev-item{animation:none !important;}
+.wr-room[data-theme="studio"] .wr-spinbox::before{display:none;} .wr-room,.wr-view{transition:none !important;} }
 </style>
 <style id="zx-theme">
 /* ===== ZYNX colour grade: Mocha Brown · Platinum Silver · Pale Lavender ===== */
@@ -1013,6 +1014,98 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
 .sc .sc-prod.swap{animation:scSwap .6s ease both!important;}
 .sc .sc-prod.sc-logo{width:62%;height:62%;}
 
+</style>
+<style id="wr-studio">
+/* Wardrobe Room — studio rail (flat, no looping animation) */
+.wr-room{--lab:#C9B8E8;--labink:#14110f;}
+.wr-room[data-theme="studio"]{--wall1:#7e868e;--wall2:#4a5158;--rail1:#fafafa;--rail2:#6b7078;--ink:#f4f6f8;--mute:#d3d9df;--glass:rgba(255,255,255,.12);--glassb:rgba(255,255,255,.26);--ac:#C9B8E8;}
+.wr-room[data-theme="studio"]{background:linear-gradient(180deg,#59616a 0%,#868e96 55%,#a3aab1 100%);}
+.wr-room::after{display:none;}
+.wr-top h3{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.85;}
+.wr-links{display:flex;gap:26px;align-items:center;}
+.wr-links button{background:none;border:0;color:var(--ink);font-size:13px;letter-spacing:.01em;cursor:pointer;padding:6px 2px;font-family:inherit;}
+.wr-links button:hover{text-decoration:underline;text-underline-offset:4px;}
+.wr-close{display:none;} .wr-room.wr-picked .wr-close{display:flex;} .wr-room.wr-picked .wr-links{display:none;}
+.wr-ghost{position:absolute;left:0;right:0;top:6vh;text-align:center;font:800 clamp(40px,min(9vw,13vh),150px)/.92 'Unbounded','Inter',sans-serif;letter-spacing:-.035em;color:rgba(20,24,28,.2);text-shadow:0 2px 0 rgba(255,255,255,.1);text-transform:lowercase;pointer-events:none;user-select:none;transition:opacity .35s;}
+.wr-ghost.swap{opacity:0;}
+.wr-rail{position:absolute;left:0;right:0;top:var(--rt,min(31vh,280px));height:11px;background:linear-gradient(#fafafa 0%,#b9bcc1 30%,#5d6066 58%,#d9dbde 100%);box-shadow:0 12px 20px rgba(0,0,0,.32);z-index:2;}
+.wr-stage{position:absolute;left:0;right:0;top:calc(var(--rt,min(31vh,280px)) + 4px);bottom:64px;perspective:1300px;overflow:hidden;touch-action:pan-y;cursor:grab;z-index:3;}
+.wr-stage.wr-drag{cursor:grabbing;}
+.wr-gi{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w) / -2);transform-origin:50% 0;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none;}
+.wr-gi .wr-gh{position:absolute;left:50%;top:-6px;width:3px;height:28px;margin-left:-1.5px;background:var(--rail1);border-radius:2px;opacity:.9;box-shadow:0 2px 4px rgba(0,0,0,.25);}
+.wr-gi img{display:block;width:100%;height:auto;max-height:min(50vh,430px);object-fit:contain;margin-top:20px;filter:drop-shadow(0 22px 20px rgba(0,0,0,.38));-webkit-user-drag:none;pointer-events:none;}
+.wr-gi.wr-swing{animation:wrSwing 1.1s cubic-bezier(.3,.7,.2,1) 1;}
+@keyframes wrSwing{0%{rotate:0deg}25%{rotate:-2.2deg}55%{rotate:1.2deg}80%{rotate:-.5deg}100%{rotate:0deg}}
+.wr-gl{position:absolute;left:50%;top:100%;margin-top:30px;transform-origin:50% 0;white-space:nowrap;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none;}
+.wr-gi.on .wr-gl{opacity:1;}
+.wr-lab{display:inline-block;background:var(--lab);color:var(--labink);font:800 13px/1 'Inter',Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;padding:6px 10px;}
+.wr-lab2{display:block;width:max-content;margin:5px auto 0;background:#111;color:#fff;font:600 12px/1 'Inter',sans-serif;padding:5px 9px;}
+.wr-empty{position:absolute;left:0;right:0;top:55%;text-align:center;color:var(--ink);font-size:14px;z-index:3;}
+.wr-switch{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:stretch;z-index:6;max-width:94vw;}
+.wr-switch button,.wr-switch div{font:600 13px/1 'Inter',Arial,sans-serif;padding:9px 14px;border:0;cursor:pointer;}
+.wr-switch .y{background:var(--lab);color:var(--labink);} .wr-switch .y:hover{filter:brightness(1.08);}
+.wr-switch .k{background:#000;color:#fff;min-width:min(34vw,340px);text-align:center;cursor:default;text-transform:capitalize;}
+.wr-room .wr-arrows{top:58%;}
+.wr-room .wr-hint{bottom:44px;font-size:11.5px;color:var(--ink);opacity:.8;}
+.wr-room.wr-picked .wr-view-rail{opacity:0;}
+.wr-prev-item{animation:none !important;}
+@media (max-width:760px){
+  .wr-links{gap:14px;} .wr-links button{font-size:12px;}
+  .wr-ghost{top:8vh;font-size:clamp(40px,15vw,92px);} .wr-gi img{max-height:42vh;}
+  .wr-room .wr-arrows{display:none;}
+}
+@media (prefers-reduced-motion:reduce){.wr-gi,.wr-ghost{transition:none !important;animation:none !important;}}
+</style>
+<style id="go-smoothie">
+/* Grand Offer — layered slider (big word behind product, parallax wipe) */
+.go-section .go-stage{margin-top:26px;}
+.go-section{scroll-margin-top:120px;}
+.gs{--u:1;position:relative;width:min(calc(100% - 32px),1320px);margin:0 auto;aspect-ratio:1440/860;border-radius:34px;overflow:hidden;background:#C2B0DC;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:pan-y;color:#fff;}
+.gs[data-m="1"]{aspect-ratio:640/900;border-radius:26px;}
+.gs-slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);}
+.gs-layer{position:absolute;inset:0;will-change:transform;}
+.gs-word{position:absolute;left:0;right:0;text-align:center;font-family:'Poppins','Inter',sans-serif;font-weight:700;line-height:1;white-space:nowrap;color:var(--gw,#fff);pointer-events:none;}
+.gs-sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,60,.28),rgba(40,25,60,0));filter:blur(calc(var(--u)*4px));}
+.gs-prod{position:absolute;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 calc(var(--u)*18px) calc(var(--u)*22px) rgba(30,20,50,.28));pointer-events:none;-webkit-user-drag:none;}
+.gs-prod.blend,.gs-it.blend img{mix-blend-mode:multiply;filter:none;}
+.gs-it{position:absolute;pointer-events:none;}
+.gs-it img{width:100%;height:100%;object-fit:contain;display:block;animation:gsBob var(--d,4s) ease-in-out var(--dl,0s) infinite alternate;-webkit-user-drag:none;}
+.gs-it.blur{filter:blur(calc(var(--u)*9px));}
+@keyframes gsBob{from{transform:translate3d(0,calc(var(--u)*-6px),0) rotate(calc(var(--r0,0deg) - 2deg))}to{transform:translate3d(0,calc(var(--u)*6px),0) rotate(calc(var(--r0,0deg) + 2deg))}}
+.gs-ui{position:absolute;inset:0;z-index:10;pointer-events:none;color:var(--ink,#fff);transition:color .4s;}
+.gs-ui button{pointer-events:auto;color:inherit;font:inherit;background:none;border:0;cursor:pointer;}
+.gs-top{position:absolute;left:calc(var(--u)*50px);right:calc(var(--u)*50px);top:calc(var(--u)*26px);height:calc(var(--u)*50px);display:flex;align-items:center;justify-content:space-between;}
+.gs-brand{font-family:'Poppins','Inter',sans-serif;font-weight:700;font-size:max(15px,calc(var(--u)*34px));letter-spacing:-.01em;}
+.gs-count{font-weight:600;font-size:max(12px,calc(var(--u)*19px));opacity:.9;font-variant-numeric:tabular-nums;}
+.gs-tabs{position:absolute;left:50%;top:calc(var(--u)*30px);transform:translateX(-50%);display:flex;gap:calc(var(--u)*56px);font-weight:500;font-size:max(12px,calc(var(--u)*21px));max-width:56%;}
+.gs-tabs button{position:relative;padding:calc(var(--u)*6px) 0;white-space:nowrap;opacity:.8;transition:opacity .3s;} .gs-tabs button.on,.gs-tabs button:hover{opacity:1;}
+.gs-uline{position:absolute;left:0;bottom:calc(var(--u)*-2px);height:2px;background:currentColor;border-radius:2px;width:0;}
+.gs-info{position:absolute;left:calc(var(--u)*60px);bottom:calc(var(--u)*120px);max-width:calc(var(--u)*330px);}
+.gs-info b{display:block;font-family:'Poppins','Inter',sans-serif;font-size:max(18px,calc(var(--u)*40px));line-height:1.05;}
+.gs-info span{display:block;font-size:max(12px,calc(var(--u)*19px));opacity:.9;margin-top:6px;}
+.gs-shop{position:absolute;left:50%;bottom:calc(var(--u)*34px);transform:translateX(-50%);font-weight:600;font-size:max(13px,calc(var(--u)*21px));letter-spacing:.2em;padding:calc(var(--u)*12px) calc(var(--u)*30px);border:1.5px solid currentColor !important;border-radius:999px;transition:background .25s,color .25s;white-space:nowrap;}
+.gs-shop:hover{background:var(--ink,#fff) !important;color:var(--bgnow,#222) !important;}
+.gs-more{position:absolute;left:50%;bottom:calc(var(--u)*6px);transform:translateX(-50%);font-size:max(11px,calc(var(--u)*15px));opacity:.85;text-decoration:underline;text-underline-offset:3px;padding:2px 8px;}
+.gs-arr{position:absolute;bottom:calc(var(--u)*30px);width:max(40px,calc(var(--u)*56px));height:max(40px,calc(var(--u)*56px));display:grid;place-items:center;border-radius:50%;border:1.5px solid currentColor !important;opacity:.9;}
+.gs-arr:hover{opacity:1;background:rgba(255,255,255,.18) !important;} .gs-arr svg{width:55%;height:55%;}
+.gs-arr.prev{left:calc(var(--u)*36px);} .gs-arr.next{right:calc(var(--u)*36px);}
+.gs[data-m="1"] .gs-tabs{top:calc(var(--u)*86px);max-width:92%;gap:calc(var(--u)*34px);overflow:hidden;}
+.gs[data-m="1"] .gs-top{left:calc(var(--u)*30px);right:calc(var(--u)*30px);top:calc(var(--u)*22px);}
+.gs[data-m="1"] .gs-info{left:50%;transform:translateX(-50%);text-align:center;bottom:calc(var(--u)*130px);max-width:80%;width:80%;}
+.gs[data-m="1"] .gs-shop{bottom:calc(var(--u)*56px);}
+.gs[data-m="1"] .gs-more{bottom:calc(var(--u)*14px);}
+.gs[data-m="1"] .gs-arr{bottom:calc(var(--u)*44px);}
+.gs[data-m="1"] .gs-arr.prev{left:calc(var(--u)*20px);} .gs[data-m="1"] .gs-arr.next{right:calc(var(--u)*20px);}
+@media (prefers-reduced-motion:reduce){.gs-it img{animation:none;transform:rotate(var(--r0,0deg));}}
+</style>
+
+<style id="hs-frame">
+/* Admin-controlled banner frame (Banners → Frame size) + per-banner fit / focus */
+.hs.hs-frame .hs-stage{height:auto;aspect-ratio:var(--ar-d);}
+@media (max-width:900px){.hs.hs-frame .hs-stage{aspect-ratio:var(--ar-m);}}
+.hs-slide.ph img{object-fit:var(--fd,cover);object-position:var(--pd,50% 50%);}
+@media (min-width:901px){.hs-slide.ph.fdc img{transform:none;animation:none !important;}}
+@media (max-width:900px){.hs-slide.ph img{object-fit:var(--fm,cover);object-position:var(--pm,50% 50%);}.hs-slide.ph.fmc img{transform:none;animation:none !important;}}
 </style>
 </head>
 <body>
@@ -1591,17 +1684,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
       <span class="go-badge">Locked by Admin</span>
     </div>
 
-    <!-- unlocked carousel view -->
-    <div class="go-stage" id="go-stage" style="display:none;">
-      <div class="go-track-wrap" id="go-track-wrap">
-        <div class="go-track" id="go-track"></div>
-      </div>
-      <div class="go-arrows">
-        <button class="go-arrow" onclick="goScroll(-1)" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="go-arrow" onclick="goScroll(1)" aria-label="Next"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <div class="go-dots" id="go-dots"></div>
-    </div>
+    <!-- unlocked slider view (built by JS) -->
+    <div class="go-stage" id="go-stage" style="display:none;"></div>
   </div>
 </section>
 
@@ -1724,16 +1808,25 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
 <div class="wr-room" id="wr-room" data-theme="walnut" role="dialog" aria-modal="true" aria-label="Wardrobe Room">
   <div class="wr-top">
     <h3 id="wr-room-title">The Wardrobe Room</h3>
+    <div class="wr-links">
+      <button type="button" onclick="closeWardrobe()">&larr; back</button>
+      <button type="button" onclick="wrToMenu()">menu</button>
+      <button type="button" onclick="wrToCart()">// cart <span id="wr-cart-n"></span></button>
+    </div>
     <button class="wr-close" onclick="closeWardrobe()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 
   <div class="wr-view wr-view-rail">
-    <div class="wr-track-wrap" id="wr-track-wrap"><div class="wr-track" id="wr-track"></div></div>
+    <div class="wr-ghost" id="wr-ghost" aria-hidden="true"></div>
+    <div class="wr-rail" aria-hidden="true"></div>
+    <div class="wr-stage" id="wr-stage"></div>
+    <div class="wr-empty" id="wr-empty" style="display:none;">Nothing on this rail yet.</div>
     <div class="wr-arrows">
       <button class="wr-arrow" onclick="wrNudge(-1)" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="wr-arrow" onclick="wrNudge(1)" aria-label="Next"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="wr-hint" id="wr-hint">Drag the rail sideways · tap a garment to pick it up</div>
+    <div class="wr-hint" id="wr-hint">Drag the rail sideways · tap the centre piece to pick it up</div>
+    <div class="wr-switch" id="wr-switch"></div>
   </div>
 
   <div class="wr-view wr-view-pick">
@@ -2071,8 +2164,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
     }
     const hasText = b.tag || b.title || b.subtitle || b.ctaText;
     const picture = img ? '<picture>' + (imgm ? '<source media="(max-width:900px)" srcset="' + esc(imgm) + '">' : '') + '<img src="' + esc(img) + '" alt="' + esc(b.title || 'Offer') + '" draggable="false"></picture>' : '';
-    const bg = img ? '' : (b.c1 && b.c2 && b.c3 ? ' style="background:linear-gradient(120deg,' + esc(b.c1) + ' 0%,' + esc(b.c2) + ' 52%,' + esc(b.c3) + ' 100%)"' : ' style="background:linear-gradient(135deg,#0b0b0d,#232329)"');
-    return '<' + tag + ' class="hs-slide' + (b.theme === 'light' ? ' light' : '') + '"' + attrs + bg + '>' + picture + (hasText && img ? '<div class="hs-shade"></div>' : '') +
+    const fit = v => v === 'contain' ? 'contain' : 'cover', pc = v => { v = Number(v); return (isFinite(v) ? Math.max(0, Math.min(100, v)) : 50) + '%'; };
+    const fd = fit(b.fitD), fm = fit(b.fitM || b.fitD);
+    const phStyle = img ? '--fd:' + fd + ';--fm:' + fm + ';--pd:' + pc(b.posDX) + ' ' + pc(b.posDY) + ';--pm:' + pc(b.posMX) + ' ' + pc(b.posMY) + ';' : '';
+    const bg = img ? ' style="' + phStyle + 'background:' + (b.c1 && b.c2 && b.c3 ? 'linear-gradient(120deg,' + esc(b.c1) + ',' + esc(b.c2) + ' 52%,' + esc(b.c3) + ')' : '#0b0b0d') + '"' : (b.c1 && b.c2 && b.c3 ? ' style="background:linear-gradient(120deg,' + esc(b.c1) + ' 0%,' + esc(b.c2) + ' 52%,' + esc(b.c3) + ' 100%)"' : ' style="background:linear-gradient(135deg,#0b0b0d,#232329)"');
+    return '<' + tag + ' class="hs-slide' + (img ? ' ph' + (fd === 'contain' ? ' fdc' : '') + (fm === 'contain' ? ' fmc' : '') : '') + (b.theme === 'light' ? ' light' : '') + '"' + attrs + bg + '>' + picture + (hasText && img ? '<div class="hs-shade"></div>' : '') +
       (hasText ? '<div class="hs-copy">' + (b.tag ? '<span class="hs-tag">' + esc(b.tag) + '</span>' : '<span></span>') + (b.title ? '<h2>' + fmtTitle(b.title) + '</h2>' : '<span></span>') + (b.subtitle ? '<p>' + esc(b.subtitle) + '</p>' : '<span></span>') +
         (b.ctaText ? '<div><span class="hs-cta">' + esc(b.ctaText) + ' <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' : '<span></span>') + '</div>' : '') +
       '</' + tag + '>';
@@ -2086,7 +2182,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
     let list = Object.keys(HS_BUILTIN).map(builtinData).filter(b => !b.deleted).concat(Object.keys(all).filter(id => (all[id].imageUrl || all[id].title)).map(id => Object.assign({ id }, all[id])));
     list = list.filter(b => b.active !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
     if(!list.length) list = [{ id: 'brand', brand: true, active: true, order: 0 }];
-    const sig = Object.keys(PRODUCTS).map(id => id + ':' + (PRODUCTS[id].price||0) + ':' + ((PRODUCTS[id].imageUrl||'').length) + ':' + (PRODUCTS[id].name||'')).join('|') + JSON.stringify([list.map(b => [b.id, b.order, b.title, b.tag, b.subtitle, b.ctaText, b.linkType, b.linkedProductId, b.linkCategory, b.linkUrl, b.theme, b.c1, b.c2, b.c3, (b.imageUrl||'').length, (b.imageMobile||'').length]), catBy(HS_BUILTIN.fashion.rx), catBy(HS_BUILTIN.tech.rx)]);
+    const sig = Object.keys(PRODUCTS).map(id => id + ':' + (PRODUCTS[id].price||0) + ':' + ((PRODUCTS[id].imageUrl||'').length) + ':' + (PRODUCTS[id].name||'')).join('|') + JSON.stringify([list.map(b => [b.id, b.order, b.title, b.tag, b.subtitle, b.ctaText, b.linkType, b.linkedProductId, b.linkCategory, b.linkUrl, b.theme, b.c1, b.c2, b.c3, (b.imageUrl||'').length, (b.imageMobile||'').length, b.fitD, b.fitM, b.posDX, b.posDY, b.posMX, b.posMY]), JSON.stringify(HS_FRAME), catBy(HS_BUILTIN.fashion.rx), catBy(HS_BUILTIN.tech.rx)]);
     if(sig === HS.sig) return; HS.sig = sig;
     stage.innerHTML = list.map(b => b.brand ? brandSlide() : (b.builtin ? builtinSlide(b.key) : bannerSlide(b))).join('');
     HS.slides = Array.from(stage.querySelectorAll('.hs-slide'));
@@ -2167,7 +2263,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
   }
   document.addEventListener('DOMContentLoaded', initScrollReveal);
 
+  let HS_FRAME = {};
+  function applyHeroFrame(f){
+    HS_FRAME = f || {};
+    const hs = document.getElementById('hs'); if(!hs) return;
+    const n = (w, h, lo, hi) => { w = Number(w); h = Number(h); if(!(w >= 100 && h >= 100)) return ''; const r = w / h; return Math.max(lo, Math.min(hi, r)).toFixed(4); };
+    const d = n(HS_FRAME.deskW, HS_FRAME.deskH, 1.2, 4), m = n(HS_FRAME.mobW, HS_FRAME.mobH, 0.45, 2);
+    hs.classList.toggle('hs-frame', !!(d || m));
+    hs.style.setProperty('--ar-d', d || '2.4'); hs.style.setProperty('--ar-m', m || '0.64');
+  }
   function loadBanners(){
+    onValue(ref(db, 'settings/hero'), (snap)=>{ applyHeroFrame(snap.exists() ? snap.val() : {}); renderBanners(); }, ()=>{});
     onValue(ref(db, 'banners'), (snap)=>{
       LAST_BANNERS = snap.exists() ? snap.val() : {};
       renderBanners();
@@ -2560,21 +2666,114 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
   });
 
   // ============================================================
-  // GRAND OFFER — admin-controlled locked showcase slider.
-  // Stays hidden until the admin unlocks it; once unlocked it shows
-  // a floating product carousel that opens an animated detail view.
+  // GRAND OFFER — admin-controlled locked showcase (layered slider).
+  // Locked until the admin unlocks it. Unlocked: giant word behind the
+  // product, floating extras, per-slide colour, clip-path wipe + parallax.
   // ============================================================
   let GO_ITEMS = [];
   let GO_ACTIVE = 0;
+  let GO_CFG = {};
+  let GO_BUSY = false, GO_TIMER = 0, GO_HOVER = false, GO_VIS = true, GO_RO = null, GO_SIG = '';
 
   function loadGrandOffer(){
     onValue(ref(db, 'grandOffer'), (snap)=>{
-      const data = snap.exists() ? snap.val() : {};
-      renderGrandOffer(data);
+      renderGrandOffer(snap.exists() ? snap.val() : {});
     }, (err)=>{
       console.warn('Grand Offer read failed:', err && err.message);
       renderGrandOffer({});
     });
+  }
+
+  function goColor(c, fb){ c = String(c||''); return /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : fb; }
+  function goInk(hex){
+    let h = hex.replace('#',''); if(h.length===3) h = h.split('').map(x=>x+x).join('');
+    const r = parseInt(h.substr(0,2),16)||0, g = parseInt(h.substr(2,2),16)||0, b = parseInt(h.substr(4,2),16)||0;
+    return (0.299*r + 0.587*g + 0.114*b) > 175 ? '#1d1530' : '#ffffff';
+  }
+  function goWord(it){
+    let w = String(it.word || '').trim();
+    if(!w) w = String(it.title || 'Offer').trim().split(/\s+/)[0];
+    return w.slice(0, 14);
+  }
+  function goSafeImg(s){ s = String(s||''); return (/^data:image\//.test(s) || /^https:\/\//.test(s)) ? s.replace(/"/g,'%22') : ''; }
+
+  const GO_POS_D = [ {l:150,t:200,s:150,r:-18,b:0}, {l:1140,t:185,s:140,r:22,b:0}, {l:250,t:560,s:130,r:12,b:1}, {l:1050,t:520,s:180,r:-10,b:1} ];
+  const GO_POS_M = [ {l:50,t:230,s:110,r:-18,b:0}, {l:480,t:210,s:100,r:22,b:0}, {l:40,t:560,s:100,r:12,b:1}, {l:490,t:540,s:120,r:-10,b:1} ];
+
+  function goMobile(){ const g = document.getElementById('gs'); return g && g.getBoundingClientRect().width < 700; }
+
+  function goSlideHTML(it, mob){
+    const bg = goColor(it.accent, '#C2B0DC');
+    const gw = goColor(GO_CFG.ghostColor, '#ffffff');
+    const word = goWord(it);
+    const W = mob ? 540 : 1340, maxFs = mob ? 230 : 460;
+    const fs = Math.round(Math.min(maxFs, W / (Math.max(word.length,2) * 0.7)));
+    const imgs = (it.images || []).map(goSafeImg).filter(Boolean);
+    const main = imgs[0] || '';
+    const P = mob ? GO_POS_M : GO_POS_D;
+    const px = n => 'calc(var(--u)*' + n + 'px)';
+    const wordTop = mob ? 270 : 120;
+    const pW = mob ? 330 : 440, pH = mob ? 470 : 620, pB = mob ? 270 : 104;
+    let h = '<div class="gs-slide" style="--bg:' + bg + '">';
+    h += '<div class="gs-layer" data-k="word"><div class="gs-word" style="top:' + px(wordTop) + ';font-size:' + px(fs) + ';color:' + gw + '">' + esc(word) + '</div></div>';
+    h += '<div class="gs-layer" data-k="prod">' +
+         '<div class="gs-sh" style="left:50%;margin-left:' + px(-pW*0.4) + ';width:' + px(pW*0.8) + ';height:' + px(46) + ';bottom:' + px(pB-20) + '"></div>' +
+         (main ? '<img class="gs-prod" src="' + main + '" alt="' + esc(it.title||'') + '" draggable="false" style="left:50%;margin-left:' + px(-pW/2) + ';width:' + px(pW) + ';height:' + px(pH) + ';bottom:' + px(pB) + '">' : '') +
+         '</div>';
+    h += '<div class="gs-layer" data-k="fx">';
+    imgs.slice(1, 5).forEach((src, j)=>{
+      const p = P[j % P.length];
+      h += '<div class="gs-it' + (p.b ? ' blur' : '') + '" style="left:' + px(p.l) + ';top:' + px(p.t) + ';width:' + px(p.s) + ';height:' + px(p.s) + ';--r0:' + p.r + 'deg;--d:' + (3.4 + j*0.7).toFixed(1) + 's;--dl:-' + (j*0.9).toFixed(1) + 's"><img src="' + src + '" alt="" draggable="false"></div>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  function goBuildUI(){
+    const n = GO_ITEMS.length;
+    const showTabs = GO_CFG.showTabs !== false && n > 1;
+    const cta = esc(String(GO_CFG.ctaText || 'SHOP NOW').slice(0,20));
+    const arrL = '<svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const arrR = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<div class="gs-top"><div class="gs-brand">ZYNX</div><div class="gs-count" id="gs-count"></div></div>' +
+      (showTabs ? '<div class="gs-tabs" id="gs-tabs">' + GO_ITEMS.map((it,i)=>'<button type="button" data-i="' + i + '">' + esc(goWord(it)) + '</button>').join('') + '<span class="gs-uline" id="gs-uline"></span></div>' : '') +
+      '<div class="gs-info" id="gs-info"></div>' +
+      (n > 1 ? '<button type="button" class="gs-arr prev" aria-label="Previous">' + arrL + '</button><button type="button" class="gs-arr next" aria-label="Next">' + arrR + '</button>' : '') +
+      '<button type="button" class="gs-shop" id="gs-shop">' + cta + '</button>' +
+      '<button type="button" class="gs-more" id="gs-more">View details</button>';
+  }
+
+  function goSetUI(i){
+    const it = GO_ITEMS[i]; if(!it) return;
+    const g = document.getElementById('gs'); if(!g) return;
+    const bg = goColor(it.accent, '#C2B0DC');
+    g.style.background = bg;
+    const ink = goInk(bg);
+    const ui = g.querySelector('.gs-ui'); ui.style.setProperty('--ink', ink); ui.style.setProperty('--bgnow', bg);
+    document.getElementById('gs-count').textContent = String(i+1).padStart(2,'0') + ' / ' + String(GO_ITEMS.length).padStart(2,'0');
+    const info = document.getElementById('gs-info');
+    info.innerHTML = '<b>' + esc(it.title||'') + '</b>' + (it.subtitle ? '<span>' + esc(it.subtitle) + '</span>' : '') + (it.price ? '<span style="font-weight:700;opacity:1">' + esc(it.price) + '</span>' : '');
+    document.querySelectorAll('#gs-tabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    goUline();
+  }
+  function goUline(){
+    const on = document.querySelector('#gs-tabs button.on'), ul = document.getElementById('gs-uline');
+    if(!on || !ul) return;
+    ul.style.left = on.offsetLeft + 'px'; ul.style.width = on.offsetWidth + 'px'; ul.style.transition = 'left .5s cubic-bezier(.77,0,.18,1),width .5s cubic-bezier(.77,0,.18,1)';
+  }
+
+  function goFit(){
+    const g = document.getElementById('gs'); if(!g) return;
+    const w = g.getBoundingClientRect().width; if(!w) return;
+    const mob = w < 700;
+    const was = g.dataset.m === '1';
+    g.dataset.m = mob ? '1' : '0';
+    g.style.setProperty('--u', (w / (mob ? 640 : 1440)).toFixed(4));
+    if(mob !== was){
+      const cur = g.querySelector('.gs-slide'); 
+      if(cur && GO_ITEMS[GO_ACTIVE]){ g.querySelectorAll('.gs-slide').forEach(s=>s.remove()); g.insertAdjacentHTML('afterbegin', goSlideHTML(GO_ITEMS[GO_ACTIVE], mob)); }
+    }
+    goUline();
   }
 
   function renderGrandOffer(data){
@@ -2582,77 +2781,117 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
     const locked = document.getElementById('go-locked');
     const stage = document.getElementById('go-stage');
     const itemsObj = data.items || {};
-    const ids = Object.keys(itemsObj);
+    let ids = Object.keys(itemsObj);
 
     document.getElementById('go-title').textContent = data.title || 'Grand Offer';
     document.getElementById('go-subtitle').textContent = data.subtitle || 'A handpicked drop, unveiled only for our best customers';
 
     if(!data.enabled || ids.length === 0){
-      section.style.display = 'block';
-      locked.style.display = 'block';
-      stage.style.display = 'none';
+      section.style.display = 'block'; locked.style.display = 'block'; stage.style.display = 'none';
+      clearInterval(GO_TIMER); GO_SIG = '';
       return;
     }
+    section.style.display = 'block'; locked.style.display = 'none'; stage.style.display = 'block';
 
-    section.style.display = 'block';
-    locked.style.display = 'none';
-    stage.style.display = 'block';
+    GO_CFG = { ghostColor: data.ghostColor, ctaText: data.ctaText, showTabs: data.showTabs, autoplay: Number(data.autoplay) };
+    const list = ids.map(id => Object.assign({ id }, itemsObj[id]));
+    list.sort((a,b)=> (Number(a.order)||0) - (Number(b.order)||0));
+    // Same data again (e.g. a heartbeat re-fire)? Don't rebuild — avoids flicker.
+    const sig = JSON.stringify([GO_CFG, list]);
+    if(sig === GO_SIG) return;
+    GO_SIG = sig;
+    const keepId = GO_ITEMS[GO_ACTIVE] && GO_ITEMS[GO_ACTIVE].id;
+    GO_ITEMS = list;
+    const idx = keepId ? list.findIndex(x => x.id === keepId) : -1;
+    GO_ACTIVE = idx >= 0 ? idx : 0;
 
-    GO_ITEMS = ids.map(id => Object.assign({ id }, itemsObj[id]));
-    const track = document.getElementById('go-track');
-    const dotsWrap = document.getElementById('go-dots');
-
-    track.innerHTML = GO_ITEMS.map((it, i)=>{
-      const img = (it.images && it.images[0]) || '';
-      const accent = it.accent || '#cdbbea';
-      return '<div class="go-card" data-i="' + i + '" style="--go-accent:' + esc(accent) + '" onclick="openGoDetail(' + i + ')">' +
-        '<div class="go-card-glow"></div>' +
-        (img ? '<img class="go-card-img" src="' + img + '" alt="' + esc(it.title||'') + '">' : '') +
-        '<div class="go-card-pedestal"></div>' +
-        '<div class="go-card-info"><div class="go-card-title">' + esc(it.title||'Untitled') + '</div>' +
-        (it.price ? '<div class="go-card-price">' + esc(it.price) + '</div>' : '') + '</div>' +
-      '</div>';
-    }).join('');
-
-    dotsWrap.innerHTML = GO_ITEMS.map((_, i)=> '<span class="go-dot" data-i="' + i + '" onclick="goCenterOn(' + i + ')"></span>').join('');
-
-    const wrap = document.getElementById('go-track-wrap');
-    wrap.onscroll = () => updateGoActiveFromScroll();
-    setTimeout(()=> goCenterOn(0, true), 50);
+    stage.innerHTML = '<div class="gs" id="gs" tabindex="0" role="region" aria-label="Grand Offer"><div class="gs-ui">' + goBuildUI() + '</div></div>';
+    const g = document.getElementById('gs');
+    const w = g.getBoundingClientRect().width || window.innerWidth;
+    const mob = w < 700;
+    g.dataset.m = mob ? '1' : '0';
+    g.style.setProperty('--u', (w / (mob ? 640 : 1440)).toFixed(4));
+    g.insertAdjacentHTML('afterbegin', goSlideHTML(GO_ITEMS[GO_ACTIVE], mob));
+    goSetUI(GO_ACTIVE);
+    goBind(g);
+    requestAnimationFrame(goUline);
+    goAuto();
   }
 
-  function updateGoActiveFromScroll(){
-    const wrap = document.getElementById('go-track-wrap');
-    const cards = Array.from(document.querySelectorAll('.go-card'));
-    if(cards.length === 0) return;
-    const center = wrap.scrollLeft + wrap.clientWidth / 2;
-    let closest = 0, closestDist = Infinity;
-    cards.forEach((card, i)=>{
-      const dist = Math.abs((card.offsetLeft + card.offsetWidth/2) - center);
-      if(dist < closestDist){ closestDist = dist; closest = i; }
+  function goBind(g){
+    g.querySelector('.gs-arr.prev') && g.querySelector('.gs-arr.prev').addEventListener('click', ()=> goGo(GO_ACTIVE - 1, -1, true));
+    g.querySelector('.gs-arr.next') && g.querySelector('.gs-arr.next').addEventListener('click', ()=> goGo(GO_ACTIVE + 1, 1, true));
+    g.querySelectorAll('#gs-tabs button').forEach(b => b.addEventListener('click', ()=>{ const i = +b.dataset.i; goGo(i, i > GO_ACTIVE ? 1 : -1, true); }));
+    const open = ()=> openGoDetail(GO_ACTIVE);
+    document.getElementById('gs-more').addEventListener('click', open);
+    document.getElementById('gs-shop').addEventListener('click', ()=>{
+      const it = GO_ITEMS[GO_ACTIVE];
+      if(it && it.linkedProductId) location.href = 'product.html?id=' + encodeURIComponent(it.linkedProductId); else open();
     });
-    setGoActive(closest);
+    // drag / swipe
+    let sx = 0, sy = 0, down = false, moved = false;
+    g.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; down = true; moved = false; sx = e.clientX; sy = e.clientY; });
+    g.addEventListener('pointermove', e=>{ if(down && Math.abs(e.clientX - sx) > 8) moved = true; });
+    const end = e=>{
+      if(!down) return; down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goGo(GO_ACTIVE + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true);
+      else if(!moved && e.target.closest('.gs-slide')) openGoDetail(GO_ACTIVE);
+    };
+    g.addEventListener('pointerup', end);
+    g.addEventListener('pointercancel', ()=>{ down = false; });
+    g.addEventListener('keydown', e=>{
+      if(e.key === 'ArrowRight') goGo(GO_ACTIVE + 1, 1, true);
+      else if(e.key === 'ArrowLeft') goGo(GO_ACTIVE - 1, -1, true);
+    });
+    g.addEventListener('mouseenter', ()=> GO_HOVER = true);
+    g.addEventListener('mouseleave', ()=> GO_HOVER = false);
+    if(GO_RO) GO_RO.disconnect();
+    if('ResizeObserver' in window){ GO_RO = new ResizeObserver(goFit); GO_RO.observe(g); }
+    if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ GO_VIS = es[0].isIntersecting; }, {threshold:.25}).observe(g); }
   }
 
-  function setGoActive(i){
-    GO_ACTIVE = i;
-    document.querySelectorAll('.go-card').forEach(c => c.classList.toggle('go-active', parseInt(c.dataset.i) === i));
-    document.querySelectorAll('.go-dot').forEach(d => d.classList.toggle('go-active', parseInt(d.dataset.i) === i));
+  function goAuto(){
+    clearInterval(GO_TIMER);
+    const s = GO_CFG.autoplay;
+    if(!(s > 0) || GO_ITEMS.length < 2) return;
+    GO_TIMER = setInterval(()=>{
+      if(GO_HOVER || !GO_VIS || document.hidden || GO_BUSY) return;
+      if(document.getElementById('go-detail-overlay').classList.contains('show')) return;
+      goGo(GO_ACTIVE + 1, 1, false);
+    }, Math.max(3, Math.min(30, s)) * 1000);
   }
 
-  window.goCenterOn = function(i, instant){
-    if(i < 0 || i >= GO_ITEMS.length) return;
-    const card = document.querySelector('.go-card[data-i="' + i + '"]');
-    if(!card) return;
-    const wrap = document.getElementById('go-track-wrap');
-    const target = card.offsetLeft + card.offsetWidth/2 - wrap.clientWidth/2;
-    wrap.scrollTo({ left: target, behavior: instant ? 'auto' : 'smooth' });
-    setGoActive(i);
-  };
-
-  window.goScroll = function(dir){
-    goCenterOn(GO_ACTIVE + dir);
-  };
+  function goGo(n, dir, user){
+    const N = GO_ITEMS.length; if(N < 2 || GO_BUSY) return;
+    n = (n + N) % N; if(n === GO_ACTIVE) return;
+    const g = document.getElementById('gs'); if(!g) return;
+    const mob = g.dataset.m === '1';
+    const old = g.querySelector('.gs-slide');
+    g.insertAdjacentHTML('afterbegin', goSlideHTML(GO_ITEMS[n], mob));
+    const nu = g.querySelector('.gs-slide');
+    g.insertBefore(nu, g.querySelector('.gs-ui'));          // new slide sits above the old one, below the UI
+    GO_ACTIVE = n; goSetUI(n);
+    if(user) goAuto();
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !nu.animate){ if(old) old.remove(); return; }
+    GO_BUSY = true;
+    const D = 950, E = 'cubic-bezier(.77,0,.18,1)';
+    const from = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+    nu.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }], { duration: D, easing: E, fill: 'both' });
+    const mv = { word: 22, prod: 14, fx: 30 };
+    nu.querySelectorAll('.gs-layer').forEach(l=>{
+      const k = mv[l.dataset.k] || 10;
+      l.animate([{ transform: 'translate3d(' + (dir*k) + '%,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: D, easing: E, fill: 'both' });
+    });
+    if(old) old.querySelectorAll('.gs-layer').forEach(l=>{
+      const k = (mv[l.dataset.k] || 10) * 0.5;
+      l.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + (-dir*k) + '%,0,0)' }], { duration: D, easing: E, fill: 'both' });
+    });
+    setTimeout(()=>{ if(old) old.remove(); nu.getAnimations && nu.getAnimations().forEach(a=>{ try{ a.commit && a.commit(); a.cancel(); }catch(_){} }); GO_BUSY = false; }, D + 40);
+  }
+  window.goScroll = function(dir){ goGo(GO_ACTIVE + dir, dir, true); };
+  window.goCenterOn = function(i){ goGo(i, i > GO_ACTIVE ? 1 : -1, true); };
 
   window.openGoDetail = function(i){
     const it = GO_ITEMS[i];
@@ -2716,68 +2955,105 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
     const unlocked = !!WR_DATA.enabled && WR_ITEMS.length > 0;
     document.getElementById('wr-locked').style.display = unlocked ? 'none' : 'block';
     document.getElementById('wr-open').style.display = unlocked ? 'block' : 'none';
+    { const rm = document.getElementById('wr-room'); if(rm && rm.classList.contains('show') && !rm.classList.contains('wr-picked') && WR_ITEMS.length){ wrRenderGroup(); } }
     if(unlocked){
       document.getElementById('wr-preview').innerHTML = WR_ITEMS.slice(0,6).map(it => '<div class="wr-prev-item"><img src="' + it.front + '" alt=""></div>').join('');
     }
   }
 
+  let WR_VIEW = [], WR_POS = 0, WR_GROUPS = [], WR_GI = 0, WR_ANIM = 0, WR_BOUND = false, WR_LASTON = -1, WR_SLOT = 140;
+  function wrGroups(){ return String(WR_DATA.groups == null ? 'Man, Woman' : WR_DATA.groups).split(',').map(x => x.trim()).filter(Boolean).slice(0,5); }
+  function wrInk(hex){ const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if(!m) return '#14110f'; const n = parseInt(m[1], 16); return (0.299*(n>>16) + 0.587*((n>>8)&255) + 0.114*(n&255)) > 150 ? '#14110f' : '#ffffff'; }
+  function wrBuildView(){
+    WR_GROUPS = wrGroups(); if(WR_GI >= WR_GROUPS.length) WR_GI = 0;
+    const cur = WR_GROUPS[WR_GI];
+    WR_VIEW = WR_ITEMS.map((it,i)=>i).filter(i => { const g = String(WR_ITEMS[i].group || '').trim(); return !WR_GROUPS.length || !g || g.toLowerCase() === 'both' || g === cur; });
+  }
+  function wrRenderGroup(){
+    wrBuildView();
+    const stage = document.getElementById('wr-stage'), ghost = document.getElementById('wr-ghost'), g = WR_GROUPS[WR_GI] || '';
+    ghost.innerHTML = (g ? esc(g.toLowerCase()) + ' /<br>' : '') + esc(WR_DATA.wallText || 'clothing');
+    stage.innerHTML = WR_VIEW.map((idx, k) => { const it = WR_ITEMS[idx];
+      return '<div class="wr-gi" data-k="' + k + '"><span class="wr-gh"></span><img src="' + esc(it.front) + '" alt="' + esc(it.name || '') + '" draggable="false">' +
+        '<div class="wr-gl"><span class="wr-lab">' + esc(it.name || '') + '</span>' + (it.price ? '<span class="wr-lab2">' + esc(it.price) + '</span>' : '') + '</div></div>'; }).join('');
+    document.getElementById('wr-empty').style.display = WR_VIEW.length ? 'none' : 'block';
+    document.getElementById('wr-switch').innerHTML = '<button type="button" class="y" onclick="wrToStore()">Store</button><div class="k">' + esc(g || 'All') + '</div>' +
+      (WR_GROUPS.length > 1 ? '<button type="button" class="y" onclick="wrNextGroup()">' + esc(WR_GROUPS[(WR_GI + 1) % WR_GROUPS.length]) + '</button>' : '');
+    WR_POS = Math.floor((WR_VIEW.length - 1) / 2); WR_LASTON = -1;
+    wrLayout();
+  }
+  function wrLayout(){
+    const stage = document.getElementById('wr-stage'), W = stage.clientWidth || innerWidth, mob = W < 760;
+    const iw = mob ? Math.min(150, W * .36) : Math.max(120, Math.min(210, W * .14));
+    WR_SLOT = mob ? W * .28 : Math.max(104, Math.min(200, W * .118));
+    stage.style.setProperty('--w', iw + 'px');
+    const act = Math.round(WR_POS);
+    stage.querySelectorAll('.wr-gi').forEach(el => {
+      const k = +el.dataset.k, d = k - WR_POS, a = Math.abs(d);
+      const s = a < 1 ? 1 + (mob ? .28 : .46) * (1 - a) : Math.max(.84, 1 - (a - 1) * .06);
+      const x = d * WR_SLOT + Math.sign(d) * Math.min(a, 1) * iw * (mob ? .14 : .24);
+      el.style.transform = 'translate3d(' + x + 'px,0,0) rotateY(' + (Math.max(-3, Math.min(3, d)) * -12) + 'deg) scale(' + s + ')';
+      el.style.zIndex = String(100 - Math.round(a * 10));
+      el.style.opacity = a > 6 ? '0' : '1'; el.style.pointerEvents = a > 6 ? 'none' : 'auto';
+      const on = k === act; el.classList.toggle('on', on);
+      el.querySelector('.wr-gl').style.transform = 'translateX(-50%) scale(' + (1 / s) + ')';
+      if(on && WR_LASTON !== k){ WR_LASTON = k; el.classList.remove('wr-swing'); void el.offsetWidth; el.classList.add('wr-swing'); }
+    });
+  }
+  function wrGo(to, ms){
+    cancelAnimationFrame(WR_ANIM);
+    to = Math.max(0, Math.min(WR_VIEW.length - 1, to)); const from = WR_POS, t0 = performance.now(); ms = ms || 620;
+    if(from === to){ wrLayout(); return; }
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); WR_POS = from + (to - from) * e; wrLayout(); if(k < 1) WR_ANIM = requestAnimationFrame(step); };
+    WR_ANIM = requestAnimationFrame(step);
+  }
   window.openWardrobe = function(){
     if(!WR_ITEMS.length) return;
     const room = document.getElementById('wr-room');
-    room.setAttribute('data-theme', WR_DATA.theme || 'walnut');
+    room.setAttribute('data-theme', WR_DATA.theme || 'studio');
     room.classList.remove('wr-picked');
+    const lab = /^#[0-9a-f]{6}$/i.test(WR_DATA.labelColor || '') ? WR_DATA.labelColor : '#C9B8E8';
+    room.style.setProperty('--lab', lab); room.style.setProperty('--labink', wrInk(lab));
     document.getElementById('wr-room-title').textContent = WR_DATA.title || 'The Wardrobe Room';
-    document.getElementById('wr-hint').textContent = WR_DATA.hint || 'Drag the rail sideways · tap a garment to pick it up';
-    document.getElementById('wr-track').innerHTML = WR_ITEMS.map((it, i)=>
-      '<div class="wr-item" data-i="' + i + '" style="--ac:' + esc(it.accent || '#c9a45c') + '" onclick="wrPick(' + i + ')">' +
-        '<span class="wr-hook"></span>' +
-        '<div class="wr-sway"><div class="wr-garment">' +
-          (it.number ? '<span class="wr-tagcard">' + esc(it.number) + '</span>' : '') +
-          '<img src="' + it.front + '" alt="' + esc(it.name || '') + '" draggable="false"></div></div>' +
-        '<div class="wr-iname">' + esc(it.name || '') + '</div>' +
-        (it.price ? '<div class="wr-iprice">' + esc(it.price) + '</div>' : '') +
-      '</div>').join('');
-    room.classList.add('show');
+    document.getElementById('wr-hint').textContent = WR_DATA.hint || 'Drag the rail sideways · tap the centre piece to pick it up';
+    WR_GI = 0; room.classList.add('show');
     document.documentElement.style.overflow = 'hidden';
-    const wrap = document.getElementById('wr-track-wrap');
-    wrap.scrollLeft = 0;
-    wrDepth();
-    wrap.onscroll = wrDepth;
-    wrBindRail(wrap);
+    wrRenderGroup(); wrBindStage();
+    const c = document.getElementById('cart-count'), n = document.getElementById('wr-cart-n');
+    n.textContent = c && c.style.display !== 'none' && c.textContent.trim() && c.textContent.trim() !== '0' ? '(' + c.textContent.trim() + ')' : '';
   };
-
-  function wrDepth(){
-    const wrap = document.getElementById('wr-track-wrap');
-    if(!wrap) return;
-    const cx = wrap.getBoundingClientRect().left + wrap.clientWidth / 2;
-    document.querySelectorAll('.wr-item').forEach(el=>{
-      const r = el.getBoundingClientRect();
-      const n = Math.max(-2.2, Math.min(2.2, ((r.left + r.width/2) - cx) / (r.width * 1.1)));
-      const a = Math.abs(n);
-      el.style.transform = 'rotateY(' + (n * -16) + 'deg) scale(' + (1 - a * 0.07) + ')';
-      el.style.opacity = String(Math.max(.35, 1 - a * 0.28));
+  function wrBindStage(){
+    if(WR_BOUND) return; WR_BOUND = true;
+    const st = document.getElementById('wr-stage');
+    let down = false, moved = false, sx = 0, sp = 0, wheelAcc = 0, wheelLock = 0;
+    st.addEventListener('pointerdown', e => { down = true; moved = false; WR_DRAGGED = false; sx = e.clientX; sp = WR_POS; cancelAnimationFrame(WR_ANIM); });
+    window.addEventListener('pointermove', e => {
+      if(!down) return; const dx = e.clientX - sx;
+      if(Math.abs(dx) > 6){ moved = true; WR_DRAGGED = true; st.classList.add('wr-drag'); }
+      if(!moved) return;
+      WR_POS = Math.max(-.4, Math.min(WR_VIEW.length - .6, sp - dx / WR_SLOT)); wrLayout();
     });
+    const up = () => { if(!down) return; down = false; st.classList.remove('wr-drag'); if(moved) wrGo(Math.round(WR_POS), 450); setTimeout(() => { WR_DRAGGED = false; }, 0); };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    st.addEventListener('click', e => {
+      if(WR_DRAGGED) return; const gi = e.target.closest('.wr-gi'); if(!gi) return;
+      const k = +gi.dataset.k; if(k === Math.round(WR_POS)) wrPick(WR_VIEW[k]); else wrGo(k);
+    });
+    st.addEventListener('wheel', e => {
+      e.preventDefault(); wheelAcc += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
+      if(Math.abs(wheelAcc) > 50 && Date.now() - wheelLock > 320){ wrNudge(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelLock = Date.now(); }
+    }, { passive:false });
   }
-
-  let wrRailBound = false;
-  function wrBindRail(wrap){
-    if(wrRailBound) return; wrRailBound = true;
-    let down = false, sx = 0, sl = 0;
-    wrap.addEventListener('pointerdown', e=>{ if(e.pointerType !== 'mouse') return; down = true; WR_DRAGGED = false; sx = e.clientX; sl = wrap.scrollLeft; wrap.classList.add('wr-drag'); });
-    window.addEventListener('pointermove', e=>{ if(!down) return; const dx = e.clientX - sx; if(Math.abs(dx) > 5) WR_DRAGGED = true; wrap.scrollLeft = sl - dx; });
-    window.addEventListener('pointerup', ()=>{ if(!down) return; down = false; wrap.classList.remove('wr-drag'); setTimeout(()=>{ WR_DRAGGED = false; }, 0); });
-    wrap.addEventListener('wheel', e=>{ if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ wrap.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false });
-  }
-
-  window.wrNudge = function(dir){
-    const wrap = document.getElementById('wr-track-wrap');
-    wrap.scrollBy({ left: dir * 250, behavior: 'smooth' });
-  };
+  window.wrNudge = function(dir){ wrGo(Math.round(WR_POS) + dir); };
+  window.wrNextGroup = function(){ if(WR_GROUPS.length < 2) return; WR_GI = (WR_GI + 1) % WR_GROUPS.length; const gh = document.getElementById('wr-ghost'); gh.classList.add('swap'); setTimeout(() => { wrRenderGroup(); gh.classList.remove('swap'); }, 180); };
+  window.wrToStore = function(){ closeWardrobe(); const t = document.getElementById('featured'); if(t) t.scrollIntoView({ behavior:'smooth' }); };
+  window.wrToMenu = function(){ closeWardrobe(); const t = document.querySelector('.cat-strip'); if(t) t.scrollIntoView({ behavior:'smooth', block:'center' }); else window.scrollTo({ top:0, behavior:'smooth' }); };
+  window.wrToCart = function(){ closeWardrobe(); if(window.openCartPanel) window.openCartPanel(); };
 
   function wrFill(i){
     const it = WR_ITEMS[i]; if(!it) return;
     WR_ACTIVE = i;
-    document.getElementById('wr-room').style.setProperty('--ac', it.accent || '#c9a45c');
+    document.getElementById('wr-room').style.setProperty('--ac', it.accent || 'var(--lab)');
     document.getElementById('wr-img-front').src = it.front;
     const back = document.getElementById('wr-img-back');
     back.src = it.back || it.front;
@@ -2816,15 +3092,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
   window.wrBack = function(){
     cancelAnimationFrame(WR_RAF);
     document.getElementById('wr-room').classList.remove('wr-picked');
+    const k = WR_VIEW.indexOf(WR_ACTIVE); if(k >= 0){ WR_POS = k; wrLayout(); }
   };
   window.wrStep = function(dir){
-    const n = WR_ITEMS.length; if(!n) return;
-    wrFill((WR_ACTIVE + dir + n) % n);
+    const n = WR_VIEW.length; if(!n) return;
+    const p = Math.max(0, WR_VIEW.indexOf(WR_ACTIVE));
+    wrFill(WR_VIEW[(p + dir + n) % n]);
     WR_ROT = dir * -100; wrApplyRot(); wrTween(0, 800);
   };
   window.wrTurn = function(){ wrTween(Math.round(WR_ROT / 180) * 180 + 180, 900); };
   window.closeWardrobe = function(){
-    cancelAnimationFrame(WR_RAF);
+    cancelAnimationFrame(WR_RAF); cancelAnimationFrame(WR_ANIM);
     document.getElementById('wr-room').classList.remove('show', 'wr-picked');
     document.documentElement.style.overflow = '';
   };
@@ -2833,6 +3111,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--zx-lav-3)!important;b
     if(!room.classList.contains('show')) return;
     if(e.key === 'Escape'){ room.classList.contains('wr-picked') ? wrBack() : closeWardrobe(); }
     else if(room.classList.contains('wr-picked')){ if(e.key === 'ArrowRight') wrStep(1); if(e.key === 'ArrowLeft') wrStep(-1); }
+    else { if(e.key === 'ArrowRight') wrNudge(1); if(e.key === 'ArrowLeft') wrNudge(-1); if(e.key === 'Enter' && WR_VIEW.length) wrPick(WR_VIEW[Math.round(WR_POS)]); }
   });
   (function(){
     const box = document.getElementById('wr-spinbox');

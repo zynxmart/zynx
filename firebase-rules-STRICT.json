@@ -1,0 +1,168 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "products": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "categories": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "banners": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "coupons": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$code": {
+        ".read": true
+      }
+    },
+    "attributes": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "heroDefaults": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "grandOffer": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "newsletter": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$id": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['email']) && newData.child('email').isString() && newData.child('email').val().length <= 120 && newData.child('email').val().matches(/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/)"
+      }
+    },
+    "visitors": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "live": {
+        "$sid": {
+          ".write": true,
+          ".validate": "$sid.length <= 40 && newData.hasChildren(['t','p','m']) && newData.child('t').isNumber() && newData.child('p').isString() && newData.child('p').val().length <= 30 && (newData.child('m').val() === 0 || newData.child('m').val() === 1) && !newData.child('x').exists()"
+        }
+      },
+      "daily": {
+        "$day": {
+          "$sid": {
+            ".write": true,
+            ".validate": "$sid.length <= 40 && $day.length <= 10 && newData.val() === true"
+          }
+        }
+      }
+    },
+    "orders": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$orderId": {
+        ".read": "auth != null && (data.child('userId').val() === auth.uid || data.child('assignedTo').val() === auth.uid)",
+        "orderStatus": {
+          ".write": "auth != null && ((data.parent().child('userId').val() === auth.uid && newData.val() === 'Cancelled' && data.val() === 'Pending' && data.parent().child('paymentMethod').val() !== 'ONLINE') || (data.parent().child('assignedTo').val() === auth.uid && newData.val() === 'Delivered' && root.child('orders').child($orderId).child('enteredCode').val() !== null && root.child('orders').child($orderId).child('enteredCode').val() === root.child('deliveryCodes').child($orderId).child('code').val()))"
+        },
+        "enteredCode": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid && data.parent().child('orderStatus').val() !== 'Delivered'"
+        },
+        "deliveryStatus": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid"
+        },
+        "deliveredAt": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid"
+        },
+        "deliveredBy": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid"
+        },
+        "statusHistory": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid"
+        },
+        "paymentStatus": {
+          ".write": "auth != null && data.parent().child('assignedTo').val() === auth.uid && data.parent().child('orderStatus').val() === 'Delivered' && data.parent().child('paymentMethod').val() === 'COD'"
+        }
+      }
+    },
+    "deliveryBoys": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "loc": {
+          ".write": "auth != null && auth.uid === $uid && root.child('deliveryBoys').child($uid).child('active').val() === true"
+        }
+      }
+    },
+    "deliveryAssignments": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "deliveryCodes": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$orderId": {
+        ".read": "auth != null && data.child('userId').val() === auth.uid"
+      }
+    },
+    "paymentSessions": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": [
+        "state"
+      ]
+    },
+    "paymentIssues": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "utrIndex": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'"
+    },
+    "returns": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".indexOn": [
+        "status",
+        "userId"
+      ],
+      "$rid": {
+        ".read": "auth != null && data.child('userId').val() === auth.uid",
+        ".write": "auth != null && !data.exists() && newData.child('userId').val() === auth.uid && newData.child('status').val() === 'Pending' && root.child('orders').child(newData.child('orderId').val()).child('userId').val() === auth.uid && root.child('orders').child(newData.child('orderId').val()).child('orderStatus').val() === 'Delivered' && root.child('returnIndex').child(newData.child('orderId').val()).val() === $rid",
+        ".validate": "newData.hasChildren(['orderId','userId','status','type','reason','description','createdAt']) && newData.child('description').isString() && newData.child('description').val().length <= 1500 && (newData.child('type').val() === 'Return' || newData.child('type').val() === 'Replace') && (!newData.child('videoUrl').exists() || newData.child('videoUrl').val() === null || newData.child('videoUrl').val().matches(/^https:\\/\\/[^\\s<>]+$/)) && (!newData.child('refundAmount').exists() || newData.child('refundAmount').val() <= root.child('orders').child(newData.child('orderId').val()).child('total').val() || auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2')",
+        "photos": {
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length < 400000 && newData.val().matches(/^data:image\\/(png|jpeg|webp);base64,/)"
+          }
+        }
+      }
+    },
+    "returnIndex": {
+      ".read": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      ".write": "auth != null && auth.uid === 'zU6vU56tzHcuTm2MiMbtsHnxI3n2'",
+      "$orderId": {
+        ".read": "auth != null && root.child('orders').child($orderId).child('userId').val() === auth.uid",
+        ".write": "auth != null && !data.exists() && root.child('orders').child($orderId).child('userId').val() === auth.uid && root.child('orders').child($orderId).child('orderStatus').val() === 'Delivered'"
+      }
+    }
+  }
+}
