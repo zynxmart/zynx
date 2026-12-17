@@ -115,6 +115,22 @@
   .vg-row input{flex:1;padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;}
   .vg-row button{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--red-100);color:var(--red-600);font-weight:700;}
   .vg-row button:hover{background:#f6d8d5;}
+  .vb-card{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;}
+  .vb-head{display:flex;gap:8px;align-items:center;margin-bottom:10px;}
+  .vb-num{width:26px;height:26px;border-radius:50%;background:var(--navy-900,#111);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .vb-name,.vb-lab,.vb-add input{flex:1;min-width:0;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;background:#fff;}
+  .vb-name{font-weight:700;}
+  .vb-val{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap;}
+  .vb-col input{width:34px;height:34px;padding:0;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;}
+  .vb-up{cursor:pointer;color:var(--orange-600);font-weight:700;font-size:12px;border:1.5px dashed var(--border);border-radius:8px;padding:7px 10px;background:#fff;white-space:nowrap;}
+  .vb-ph{position:relative;display:inline-block;}.vb-ph img{width:34px;height:34px;border-radius:8px;object-fit:cover;display:block;}
+  .vb-ph button{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#D6473C;color:#fff;font-size:9px;line-height:16px;}
+  .vb-del{width:30px;height:30px;border-radius:8px;background:var(--red-100);color:var(--red-600);font-weight:700;flex-shrink:0;}
+  .vb-x2{font-size:11px;color:var(--slate-600);background:none;text-decoration:underline;}
+  .vb-add{display:flex;gap:8px;margin-top:8px;}
+  .vb-chips{margin-top:8px;font-size:12px;color:var(--slate-600);display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .vb-chip{background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px;display:inline-flex;gap:5px;align-items:center;cursor:pointer;}
+  .vb-chip i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block;}
   .combo-table{width:100%;border-collapse:collapse;font-size:12.5px;}
   .combo-table th{text-align:left;color:var(--slate-600);font-size:11px;text-transform:uppercase;padding:6px 8px;border-bottom:1.5px solid var(--border);}
   .combo-table td{padding:6px 8px;border-bottom:1px solid var(--border);}
@@ -257,6 +273,93 @@
   .ban-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;} .ban-presets button{width:54px;height:30px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);cursor:pointer;}
   .bi-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;background:#111;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;}
 </style>
+<style id="adm-ui">
+/* ===== Admin UI refresh (look only — no logic changes) ===== */
+:root{--ui-line:#ECECEC;}
+body{background:#F6F6F7;}
+#app{grid-template-columns:268px minmax(0,1fr);}
+.main{min-width:0}
+.sidebar{background:#0a0a0b;padding:18px 12px 14px;scrollbar-width:thin;scrollbar-color:#2a2a2d transparent;border-right:1px solid #18181a;}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#2a2a2d;border-radius:6px}
+.sb-logo{padding:2px 8px 4px}.sb-tag{padding:0 8px 14px;font-size:10px;letter-spacing:.14em}
+.sb-search{position:relative;margin:0 4px 12px}
+.sb-search input{width:100%;background:#151517;border:1px solid #232326;color:#eee;border-radius:10px;padding:9px 52px 9px 34px;font-size:12.5px;outline:none;transition:border-color .15s,background .15s}
+.sb-search input::placeholder{color:#7b7b82}
+.sb-search input:focus{border-color:#4a4a50;background:#1a1a1d}
+.sb-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#7b7b82;pointer-events:none}
+.sb-search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:600 10px 'JetBrains Mono',monospace;color:#8a8a92;border:1px solid #2c2c30;border-radius:5px;padding:2px 5px}
+.sb-group{margin-bottom:6px}
+.sb-gh{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;color:#7d7d85;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 10px 6px;cursor:pointer}
+.sb-gh:hover{color:#bbb}
+.sb-gh svg{width:12px;height:12px;transition:transform .2s}
+.sb-group.closed .sb-gh svg{transform:rotate(-90deg)}
+.sb-group.closed .sb-items{display:none}
+.nav-item{padding:8.5px 11px;margin-bottom:2px;font-size:13px;font-weight:600;border-radius:9px;position:relative;color:#b9b9c0;gap:11px}
+.nav-item svg{width:17px;height:17px;opacity:.9}
+.nav-item:hover{background:#17171a;color:#fff}
+.nav-item.active{background:#fff;color:#0a0a0b;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.nav-item .nav-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item.sb-hide,.sb-group.sb-hide{display:none}
+.sb-foot{margin-top:14px;padding-top:12px}
+.sb-empty{color:#8e8e96;font-size:12.5px;padding:0 12px}.sb-empty:not(:empty){padding:10px 12px}
+.main{max-width:1260px;padding:30px 38px 60px}
+.page-head{margin-bottom:22px}
+.page-head h1{font-size:25px;letter-spacing:-.02em}
+.page-head p{font-size:13.5px}
+.card{border:1px solid var(--ui-line);box-shadow:0 1px 2px rgba(10,10,12,.04),0 8px 24px -12px rgba(10,10,12,.08);border-radius:16px;padding:22px 24px}
+.card h3{font-size:15.5px;letter-spacing:-.01em}
+.stat-card{border:1px solid var(--ui-line);border-radius:14px;box-shadow:0 1px 2px rgba(10,10,12,.04)}
+table th{background:#FAFAFB;font-size:11px;letter-spacing:.07em;padding:10px 12px;color:#6b6b73}
+table th:first-child{border-top-left-radius:10px}table th:last-child{border-top-right-radius:10px}
+table td{padding:12px;font-variant-numeric:tabular-nums}
+table tbody tr{transition:background .12s}
+table tbody tr:hover{background:#FAFAFB}
+.btn{padding:10px 18px;font-weight:700;letter-spacing:.005em}
+.btn-primary{box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px -8px rgba(0,0,0,.5)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-outline:hover{border-color:#111;background:#fafafa}
+.field label,.form-grid label{font-size:12.5px;font-weight:700;color:#2a2a2e}
+.field input,.field select,.field textarea,.form-grid input,.form-grid select,.form-grid textarea{border-radius:10px;transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:focus,.field select:focus,.field textarea:focus,.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,.09);background:#fff}
+.hint{line-height:1.5}
+.modal-overlay{background:rgba(10,10,14,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.modal{border-radius:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);border:1px solid rgba(0,0,0,.06)}
+.modal-overlay.show .modal{animation:admPop .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes admPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal .form-actions{position:sticky;bottom:-26px;margin:16px -26px -26px;padding:14px 26px;background:linear-gradient(180deg,rgba(255,255,255,.88),#fff 40%);border-top:1px solid var(--ui-line);border-radius:0 0 20px 20px;z-index:3}
+.modal h3{font-size:18px;letter-spacing:-.01em}
+.tag{border-radius:999px;padding:3px 10px}
+.sb-search input::placeholder{color:#9a9aa2}
+.sb-gh,.sb-empty{color:#8e8e96}
+.sb-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.sb-search input:focus-visible{outline:2px solid #fff;outline-offset:2px;border-color:#fff}
+.sidebar :focus-visible{outline-color:#fff}
+.nav-item.active:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #0a0a0b,0 0 0 4px #fff}
+.modal{scroll-padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){.sidebar,.sb-gh svg,.btn,table tbody tr{transition:none!important}.modal-overlay.show .modal{animation:none}.btn-primary:hover,.btn:active{transform:none}}
+@media (forced-colors:active){.nav-item.active{outline:2px solid Highlight;forced-color-adjust:none;background:Highlight;color:HighlightText}.sb-search input{border-color:CanvasText}}
+.adm-mbar{display:none}
+.adm-scrim{display:none}
+@media (max-width:900px){
+  #app.show{grid-template-columns:minmax(0,1fr)}
+  .adm-mbar{display:flex;position:sticky;top:0;z-index:300;align-items:center;gap:12px;background:#0a0a0b;color:#fff;padding:11px 14px;border-bottom:1px solid #1c1c1f}
+  .adm-mbar button{background:#17171a;color:#fff;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .adm-mbar svg{width:20px;height:20px}
+  .adm-mbar b{font:800 15px 'Sora',sans-serif;letter-spacing:.02em}
+  .adm-mbar span{margin-left:auto;font-size:12px;color:#9a9aa2}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:286px;max-width:86vw;height:100vh;display:block;z-index:500;transform:translateX(-102%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s linear .25s;overflow-y:auto}
+  body.adm-open .sidebar{transform:none;visibility:visible;transition-delay:0s;box-shadow:0 0 60px rgba(0,0,0,.6)}
+  .nav-item{min-height:44px}.sb-gh{min-height:40px}.sb-search input{min-height:44px;font-size:16px}.adm-mbar button{width:44px;height:44px}
+  html{scroll-padding-top:72px}
+  .sb-logo{display:flex}.sb-tag,.sb-foot{display:block}
+  body.adm-open .adm-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:450}
+  .main{padding:18px 14px 60px}
+  .card{padding:16px;overflow-x:auto}
+  .modal .form-actions{margin:16px -20px -20px;padding:12px 20px;bottom:-20px}
+  table{font-size:12.5px}
+}
+</style>
 </head>
 <body>
 
@@ -295,13 +398,25 @@
       <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 15l5-4 4 3 5-5 4 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Banners / Slider
     </button>
+    <button class="nav-item" data-panel="panel-prime" onclick="showPanel('panel-prime', this)">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      ✦ Prime (lock / unlock)
+    </button>
+    <button class="nav-item" data-panel="panel-primecats" onclick="showPanel('panel-primecats', this)">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+      Prime · Categories
+    </button>
+    <button class="nav-item" data-panel="panel-primeprods" onclick="showPanel('panel-primeprods', this)">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8l8 4 8-4M12 12v8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Prime · Products
+    </button>
     <button class="nav-item" data-panel="panel-grandoffer" onclick="showPanel('panel-grandoffer', this)">
       <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      Grand Offer
+      Prime · Drinks (Grand Offer)
     </button>
     <button class="nav-item" data-panel="panel-wardrobe" onclick="showPanel('panel-wardrobe', this)">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 5a2 2 0 112 2c0 1-2 1.5-2 3M4 17l8-6 8 6a1 1 0 01-.6 1.8H4.6A1 1 0 014 17z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Wardrobe Room
+      Prime · Clothes (Wardrobe)
     </button>
     <button class="nav-item" data-panel="panel-factory" onclick="showPanel('panel-factory', this)">
       <svg viewBox="0 0 24 24" fill="none"><path d="M3 20V9l6 3V9l6 3V5h6v15H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -462,6 +577,34 @@
       </div>
     </div>
 
+    <!-- ============ PRIME CATEGORIES ============ -->
+    <div class="panel" id="panel-primecats">
+      <div class="page-head">
+        <div><h1>✦ Prime · Categories</h1><p>Categories only for the Prime page. Each one belongs to Clothes or Drinks. They are separate from the normal shop categories.</p></div>
+        <button class="btn btn-primary" onclick="openPrimeCatModal()">+ Add Prime Category</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Photo</th><th>Name</th><th>Belongs to</th><th>Order</th><th>Slug</th><th>Actions</th></tr></thead>
+          <tbody id="primecats-table"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ PRIME PRODUCTS ============ -->
+    <div class="panel" id="panel-primeprods">
+      <div class="page-head">
+        <div><h1>✦ Prime · Products</h1><p>Products only for Prime. They never show in the normal shop. Each has its own product page, cart and checkout like normal products.</p></div>
+        <button class="btn btn-primary" onclick="openProductModal(null,'prime')">+ Add Prime Product</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th></th><th>Name</th><th>Prime category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody id="primeprods-table"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- ============ CATEGORIES ============ -->
     <div class="panel" id="panel-categories">
       <div class="page-head">
@@ -524,14 +667,48 @@
     </div>
 
     <!-- ============ GRAND OFFER ============ -->
+    <div class="panel" id="panel-prime">
+      <div class="page-head">
+        <div><h1>✦ Prime</h1><p>A separate page on your website (prime.html) with two systems inside: Clothes (Wardrobe Room) and Drinks (Grand Offer). Customers reach it from the "✦ Prime" link in the menu.</p></div>
+      </div>
+      <div class="card" style="background:var(--orange-100);border:1px solid #ffd9a0;">
+        <p style="font-size:13px;color:#8a5400;line-height:1.6;">🔒 Prime is <strong>locked by default</strong>. Customers see a "Locked by Admin" page until you switch on <strong>Unlock Prime</strong> below. Only the items you add in <strong>Prime · Clothes</strong> and <strong>Prime · Drinks</strong> appear on it. Tapping an item opens the product you linked to it.</p>
+      </div>
+      <div class="card">
+        <h3>Prime Settings</h3>
+        <div class="form-grid" style="margin-top:8px;">
+          <div class="field"><label>Page Title</label><input id="pr-s-title" maxlength="40" placeholder="ZYNX Prime"></div>
+          <div class="field"><label>Page Subtitle</label><input id="pr-s-subtitle" maxlength="120" placeholder="Our most special pieces and drinks, in one place."></div>
+          <div class="field"><label>Clothes tab name</label><input id="pr-s-clabel" maxlength="20" placeholder="Clothes"></div>
+          <div class="field"><label>Drinks tab name</label><input id="pr-s-dlabel" maxlength="20" placeholder="Drinks"></div>
+          <div class="field"><label>Opens on</label><select id="pr-s-default"><option value="">Automatic</option><option value="clothes">Clothes</option><option value="drinks">Drinks</option></select></div>
+        </div>
+        <label class="checkbox-field" style="margin:6px 0 4px;"><input type="checkbox" id="pr-s-showc" checked> Show the Clothes tab</label>
+        <label class="checkbox-field" style="margin:6px 0 4px;"><input type="checkbox" id="pr-s-showd" checked> Show the Drinks tab</label>
+        <h3 style="margin-top:18px;">When Prime is locked</h3>
+        <div class="form-grid" style="margin-top:8px;">
+          <div class="field"><label>Locked heading</label><input id="pr-s-ltitle" maxlength="60" placeholder="ZYNX Prime is locked"></div>
+          <div class="field"><label>Locked message</label><input id="pr-s-lmsg" maxlength="160" placeholder="We are preparing something special. It opens soon."></div>
+        </div>
+        <label class="checkbox-field" style="margin:14px 0 4px;font-weight:700;"><input type="checkbox" id="pr-s-enabled"> Unlock Prime (make the page open for customers)</label>
+        <div class="hint" id="pr-status" style="margin:6px 0 12px;"></div>
+        <button class="btn btn-primary" onclick="savePrime()">Save Prime Settings</button>
+        <button class="btn btn-outline" onclick="window.open('prime.html','_blank')">Preview page ↗</button>
+      </div>
+      <div class="card">
+        <h3>Where do I add things?</h3>
+        <p class="hint" style="margin-top:6px;line-height:1.7;">• <b>1. Categories:</b> <i>Prime · Categories</i> — add Shirts, Pants… (Clothes) and Energy, Cooler… (Drinks).<br>• <b>2. Products:</b> <i>Prime · Products</i> — add your Prime products (own product page, cart, checkout).<br>• <b>3. Clothes:</b> <i>Prime · Clothes (Wardrobe)</i> — add garments, pick the Prime category and the Prime product to open.<br>• <b>4. Drinks:</b> <i>Prime · Drinks (Grand Offer)</i> — same for drinks.<br>• Each Clothes / Drinks part also has its own unlock switch, so you can keep just one of them open.</p>
+      </div>
+    </div>
+
     <div class="panel" id="panel-grandoffer">
       <div class="page-head">
-        <div><h1>Grand Offer</h1><p>A luxury, locked showcase slider on the homepage — stays locked until you unlock it</p></div>
+        <div><h1>Grand Offer</h1><p>The Drinks part of the Prime page — a luxury slider with categories. Stays locked until you unlock it</p></div>
         <button class="btn btn-primary" onclick="openGoItemModal()">+ Add Item</button>
       </div>
       <div class="card" style="background:var(--orange-100);border:1px solid #ffd9a0;">
         <p style="font-size:13px;color:#8a5400;line-height:1.6;">
-          🔒 This section is <strong>locked by default</strong> on the homepage. Customers will see a "Locked by Admin" card until you turn on <strong>Unlock Grand Offer</strong> below and add at least one item.
+          🔒 This section is <strong>locked by default</strong> on the Prime page (and Prime itself must be unlocked too). Customers will see a "Locked by Admin" card until you turn on <strong>Unlock Grand Offer</strong> below and add at least one item.
         </p>
       </div>
       <div class="card">
@@ -543,10 +720,11 @@
         <div class="form-grid" style="margin-top:6px;">
           <div class="field"><label>Big Word Colour</label><input id="go-s-ghost" type="color" value="#ffffff" style="height:42px;width:90px;padding:4px;"><div class="hint">Colour of the giant word behind the product.</div></div>
           <div class="field"><label>Button Text</label><input id="go-s-cta" maxlength="20" placeholder="SHOP NOW"></div>
+          <div class="field"><label>Categories (comma separated, up to 12)</label><input id="go-s-cats" placeholder="Energy, Cooler, Juice"><div class="hint" id="go-cats-note">Shown as filter buttons above the slider.</div></div>
           <div class="field"><label>Auto-slide (seconds, 0 = off)</label><input id="go-s-auto" type="number" min="0" max="30" step="1" placeholder="0"></div>
         </div>
         <label class="checkbox-field" style="margin:6px 0 4px;"><input type="checkbox" id="go-s-tabs" checked> Show word tabs at the top</label>
-        <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="go-s-enabled"> Unlock Grand Offer on the homepage</label>
+        <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="go-s-enabled"> Unlock Drinks on the Prime page</label>
         <div class="hint">Turn this on only when your items are ready — customers will immediately see the live carousel.</div>
         <button class="btn btn-primary" style="margin-top:14px;" onclick="saveGoSettings()">Save Section Settings</button>
       </div>
@@ -562,7 +740,7 @@
     <!-- ============ WARDROBE ROOM ============ -->
     <div class="panel" id="panel-wardrobe">
       <div class="page-head">
-        <div><h1>Wardrobe Room</h1><p>An interactive 3D clothing room — customers browse hanging garments, tap one to turn it around and see details</p></div>
+        <div><h1>Wardrobe Room</h1><p>The Clothes part of the Prime page — customers pick a category, browse its rail, tap a piece to turn it around and open its product</p></div>
         <button class="btn btn-primary" onclick="openWrItemModal()">+ Add Garment</button>
       </div>
       <div class="card" style="background:var(--orange-100);border:1px solid #ffd9a0;">
@@ -585,11 +763,11 @@
             </select>
           </div>
           <div class="field"><label>Hint Text (shown inside the room)</label><input id="wr-s-hint" placeholder="Drag the rail sideways · tap a garment to pick it up"></div>
-          <div class="field"><label>Tabs at the bottom (comma separated)</label><input id="wr-s-groups" placeholder="Man, Woman"><div class="hint">These become the switcher: Store | Man | Woman. Leave empty for a single rail.</div></div>
+          <div class="field"><label>Categories (comma separated, up to 12)</label><input id="wr-s-groups" placeholder="Shirts, Pants, Jackets"><div class="hint" id="wr-groups-note">Each category gets its own rail and its own card on the Prime page.</div></div>
           <div class="field"><label>Wall text (big ghost text)</label><input id="wr-s-wall" placeholder="clothing"><div class="hint">Shows as "man / clothing" on the wall.</div></div>
           <div class="field"><label>Label &amp; tab colour</label><input id="wr-s-label" type="color" value="#C9B8E8" style="height:42px;width:90px;padding:4px;"><div class="hint">Colour of the name tags and Store/tab buttons (try yellow #FFE600).</div></div>
         </div>
-        <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="wr-s-enabled"> Unlock Wardrobe Room on the homepage</label>
+        <label class="checkbox-field" style="margin:10px 0 4px;"><input type="checkbox" id="wr-s-enabled"> Unlock Clothes on the Prime page</label>
         <div class="hint">Turn this on only when at least one garment is ready.</div>
         <button class="btn btn-primary" style="margin-top:14px;" onclick="saveWrSettings()">Save Room Settings</button>
       </div>
@@ -884,9 +1062,9 @@
 
     <div class="field" style="border-top:1.5px dashed var(--border);padding-top:16px;">
       <label>Variants (optional)</label>
-      <div class="hint" style="margin-bottom:10px;">Use this to <strong>select</strong> which attributes (like Color, Size) and values apply to this product. To create a new attribute, first go to the <strong>"Attributes"</strong> section in the left menu.</div>
-      <div id="attr-select-list"></div>
-      <button type="button" class="btn btn-outline btn-sm" onclick="generateVariantCombos()" style="margin-top:10px;">Generate Combinations</button>
+      <div class="hint" style="margin-bottom:10px;">Is product ke variants yahin banao: variant ka <strong>naam</strong> likho (jaise Color), uski <strong>values</strong> add karo (colour / photo ke saath), phir <strong>"+ Add another variant"</strong> se uske andar dusra variant (jaise Size) banao. Har combination ka <strong>price</strong> neeche apne aap aa jata hai.</div>
+      <datalist id="vb-names"></datalist>
+      <div id="vb-wrap"></div>
       <div id="variant-combos-table" style="margin-top:14px;"></div>
     </div>
 
@@ -898,6 +1076,28 @@
 </div>
 
 <!-- ============ CATEGORY MODAL ============ -->
+<div class="modal-overlay" id="primecat-modal-overlay">
+  <div class="modal">
+    <h3 id="primecat-modal-title">Add Prime Category</h3>
+    <input type="hidden" id="pc-edit-id">
+    <div class="field"><label>Category Name *</label><input id="pc-name" maxlength="30" placeholder="e.g. Shirts" oninput="pcAutoSlug()"></div>
+    <div class="form-grid">
+      <div class="field"><label>Belongs to *</label><select id="pc-type"><option value="clothes">Clothes (Wardrobe)</option><option value="drinks">Drinks (Grand Offer)</option></select></div>
+      <div class="field"><label>Order (1 = first)</label><input id="pc-order" type="number" min="1" max="99" placeholder="1"></div>
+    </div>
+    <div class="field"><label>Slug (auto) *</label><input id="pc-slug" placeholder="shirts"><div class="hint">Short, no spaces. Used by Prime products.</div></div>
+    <div class="field">
+      <label>Category Photo (optional)</label>
+      <input type="file" id="pc-image-input" accept="image/*" onchange="handlePrimeCatImage(event)">
+      <div id="pc-image-preview" style="margin-top:10px;"></div>
+    </div>
+    <div class="field"><label>Icon (emoji, optional)</label><input id="pc-icon" maxlength="4" placeholder="👕"></div>
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="savePrimeCat()">Save Category</button>
+      <button class="btn btn-outline" onclick="closeModal('primecat-modal-overlay')">Cancel</button>
+    </div>
+  </div>
+</div>
 <div class="modal-overlay" id="category-modal-overlay">
   <div class="modal">
     <h3 id="category-modal-title">Add Category</h3>
@@ -1023,10 +1223,11 @@
     <div class="field">
       <label>Link to Product (optional)</label>
       <select id="go-product-link"><option value="">No product — detail view only</option></select>
-      <div class="hint">If selected, "Shop Now" on the detail view takes the customer straight to that product.</div>
+      <div class="hint">Only Prime products are listed (add them in ✦ Prime · Products). "Shop Now" opens that product's page.</div>
     </div>
     <div class="form-grid">
       <div class="field"><label>Big Word (behind product)</label><input id="go-word" maxlength="14" placeholder="e.g. Gold (blank = first word of title)"></div>
+      <div class="field"><label>Category</label><select id="go-category"></select></div>
       <div class="field"><label>Order (1 = first)</label><input id="go-order" type="number" min="1" max="99" placeholder="1"></div>
     </div>
     <div class="field"><label>Background Colour of this slide</label><input id="go-accent" type="color" value="#c2b0dc" style="height:42px;width:90px;padding:4px;"></div>
@@ -1058,7 +1259,7 @@
     </div>
     <div class="field"><label>Garment Number / Label (optional, printed on the hanger tag)</label><input id="wr-number" placeholder="e.g. 07"></div>
     <div class="field"><label>Position on rail (1 = first)</label><input id="wr-order" type="number" min="1" placeholder="1"></div>
-    <div class="field"><label>Which tab does it belong to?</label><select id="wr-group"></select><div class="hint">"Both / all tabs" shows it on every rail.</div></div>
+    <div class="field"><label>Which category does it belong to?</label><select id="wr-group"></select><div class="hint">"All categories" shows this piece on every rail.</div></div>
     <div class="field">
       <label>Link to Product (optional)</label>
       <select id="wr-product-link"><option value="">No product — view only</option></select>
@@ -1074,6 +1275,17 @@
       <label>Back photo (optional — shown when the customer turns the garment)</label>
       <input type="file" accept="image/*" onchange="handleWrImage(event,'back')">
       <div id="wr-back-preview" style="margin-top:10px;"></div>
+    </div>
+    <div class="field" style="border-top:1.5px dashed var(--border);padding-top:14px;">
+      <label>Colours of this garment (optional)</label>
+      <div class="hint" style="margin-bottom:8px;">Upar ki photo = pehla colour. Naam, price, details dobara nahi bharne — bas yahan baaki colours ki photo add karo. Customer swatch dabayega to cloth ka colour badal jayega.</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><input id="wr-cname" placeholder="Pehle colour ka naam (e.g. Black)" style="flex:1;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;"><input id="wr-chex" type="color" value="#222222" style="width:44px;height:38px;padding:2px;"></div>
+      <div id="wr-colors-list"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <label class="btn btn-primary btn-sm" style="cursor:pointer;">+ Add colours (ek saath kai photo chuno)<input type="file" accept="image/*" multiple style="display:none;" onchange="wrColBulk(event)"></label>
+        <button type="button" class="btn btn-outline btn-sm" onclick="wrColAdd()">+ Add one colour</button>
+      </div>
+      <div class="hint" style="margin-top:6px;">Tip: har colour ki photo ek saath select karo — colour ka naam aur rang photo se apne aap pakad liya jata hai, chaho to badal sakte ho.</div>
     </div>
     <div class="form-actions">
       <button class="btn btn-primary" onclick="saveWrItem()">Save Garment</button>
@@ -1297,7 +1509,6 @@
 
   let currentProductImages = [];
   let ATTRIBUTES = {};              // { id: { name, values: { valId: {label, hex, image} } } }
-  let selectedAttrValues = {};      // { attributeId: [valueId, ...] } — chosen for the product currently open in modal
   let lastGeneratedGroups = [];     // built at "Generate Combinations" time, saved with the product
   let variantCombos = {};           // { 'S|Red': { price, stock, sku, image } }
 
@@ -1305,99 +1516,121 @@
     return arrays.reduce((acc, arr) => acc.flatMap(a => arr.map(b => a.concat([b]))), [[]]);
   }
 
-  // ---------- attribute selection UI inside the product modal ----------
-  window.toggleAttributeUse = function(attrId, checked){
-    if(checked){ if(!selectedAttrValues[attrId]) selectedAttrValues[attrId] = []; }
-    else { delete selectedAttrValues[attrId]; }
-    renderAttrSelectList();
-  };
-  window.toggleAttrValue = function(attrId, valId, checked){
-    if(!selectedAttrValues[attrId]) selectedAttrValues[attrId] = [];
-    const arr = selectedAttrValues[attrId];
-    const idx = arr.indexOf(valId);
-    if(checked && idx === -1) arr.push(valId);
-    if(!checked && idx > -1) arr.splice(idx, 1);
-  };
+  // ---------- Variant builder (inside the product modal) ----------
+  // VB = [{ name:'Color', values:[{label,hex,image}] }, { name:'Size', values:[...] }]
+  // It is converted live into lastGeneratedGroups + variantCombos (same saved format as before).
+  let VB = [];
+  const VB_PRESETS = ['Color','Size','Material','Style','Storage','Pattern'];
+  const vbClean = s => String(s == null ? '' : s).replace(/[|'"\\<>]/g, '').trim();
+  const vbValid = () => VB.map((l,i)=>({l,i})).filter(x => x.l.name && x.l.values.length);
 
-  function renderAttrSelectList(){
-    const wrap = document.getElementById('attr-select-list');
-    if(!wrap) return;
-    const ids = Object.keys(ATTRIBUTES);
-    if(ids.length === 0){
-      wrap.innerHTML = '<p class="hint">No attributes created yet — go to the "Attributes" section in the left menu to create Color, Size, etc.</p>';
-      return;
-    }
-    wrap.innerHTML = ids.map(attrId=>{
-      const attr = ATTRIBUTES[attrId];
-      const isUsed = !!selectedAttrValues[attrId];
-      const valIds = Object.keys(attr.values || {});
-      const valueChecks = valIds.map(valId=>{
-        const v = attr.values[valId];
-        const checked = isUsed && selectedAttrValues[attrId].includes(valId);
-        const swatch = v.image
-          ? '<img src="' + v.image + '" style="width:20px;height:20px;border-radius:5px;object-fit:cover;">'
-          : v.hex
-            ? '<span style="width:16px;height:16px;border-radius:50%;background:' + v.hex + ';border:1px solid rgba(0,0,0,0.15);display:inline-block;"></span>'
-            : '';
-        return '<label style="display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;cursor:pointer;">' +
-          '<input type="checkbox"' + (checked ? ' checked' : '') + ' onchange="toggleAttrValue(\'' + attrId + '\',\'' + valId + '\', this.checked)" style="width:auto;">' +
-          swatch + esc(v.label) +
-        '</label>';
-      }).join('');
-      return '<div class="vg-row" style="flex-direction:column;align-items:stretch;">' +
-        '<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;">' +
-          '<input type="checkbox"' + (isUsed ? ' checked' : '') + ' onchange="toggleAttributeUse(\'' + attrId + '\', this.checked)" style="width:auto;">' +
-          esc(attr.name) +
-        '</label>' +
-        (isUsed ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-left:22px;">' + (valueChecks || '<span class="hint">This attribute has no values yet.</span>') + '</div>' : '') +
-      '</div>';
-    }).join('');
-  }
-
-  function buildValidGroupsFromSelection(){
-    const validGroups = [];
-    Object.keys(selectedAttrValues).forEach(attrId=>{
-      const valIds = selectedAttrValues[attrId];
-      const attr = ATTRIBUTES[attrId];
-      if(!attr || !valIds || valIds.length === 0) return;
-      const options = valIds.map(vid => attr.values[vid].label);
-      const meta = {};
-      valIds.forEach(vid=>{
-        const v = attr.values[vid];
-        meta[v.label] = { hex: v.hex || '', image: v.image || '' };
-      });
-      validGroups.push({ name: attr.name, options, meta });
-    });
-    return validGroups;
-  }
-
-  function syncCombosFromCurrentSelection(){
-    const validGroups = buildValidGroupsFromSelection();
-    if(validGroups.length === 0){
-      lastGeneratedGroups = [];
-      variantCombos = {};
-      return validGroups;
-    }
+  function vbSync(){
+    const valid = vbValid().map(x => x.l);
+    if(!valid.length){ lastGeneratedGroups = []; variantCombos = {}; renderVariantCombosTable(); return; }
     const basePrice = parseFloat(document.getElementById('prod-price').value) || 0;
     const baseStock = parseInt(document.getElementById('prod-stock').value) || 0;
-    const optionArrays = validGroups.map(g => g.options);
-    const combos = cartesian(optionArrays);
-    const newCombos = {};
-    combos.forEach(comboArr=>{
-      const key = comboArr.join('|');
-      newCombos[key] = variantCombos[key] || { price: basePrice, stock: baseStock, sku: '', image: '' };
+    const groups = valid.map(l => {
+      const meta = {}, options = [];
+      l.values.forEach(v => { if(options.indexOf(v.label) === -1){ options.push(v.label); meta[v.label] = { hex: v.hex || '', image: v.image || '' }; } });
+      return { name: l.name, options, meta };
     });
-    variantCombos = newCombos;
-    lastGeneratedGroups = validGroups;
-    return validGroups;
+    const old = variantCombos || {};
+    const next = {};
+    cartesian(groups.map(g => g.options)).forEach(arr => {
+      const key = arr.join('|');
+      if(old[key]){ next[key] = old[key]; return; }
+      // a new variant was added inside an old one: inherit price + photo of the matching old combination
+      const ok = Object.keys(old).find(k => k.split('|').every(part => arr.indexOf(part) > -1));
+      const src = ok ? old[ok] : null;
+      next[key] = { price: src ? (parseFloat(src.price) || basePrice) : basePrice, stock: baseStock, sku: '', image: src ? (src.image || '') : '' };
+    });
+    variantCombos = next;
+    lastGeneratedGroups = groups;
+    renderVariantCombosTable(groups);
+  }
+  function syncCombosFromCurrentSelection(){ vbSync(); return lastGeneratedGroups; }
+
+  function vbRenameInCombos(levelIdx, from, to){
+    const pos = vbValid().findIndex(x => x.i === levelIdx);
+    if(pos < 0 || from === to) return;
+    const out = {};
+    Object.keys(variantCombos).forEach(k => { const parts = k.split('|'); if(parts[pos] === from) parts[pos] = to; out[parts.join('|')] = variantCombos[k]; });
+    variantCombos = out;
   }
 
-  window.generateVariantCombos = function(){
-    const validGroups = syncCombosFromCurrentSelection();
-    if(validGroups.length === 0){ toast('Select at least one attribute first and check its values', 'error'); return; }
-    renderVariantCombosTable(validGroups);
-    toast('Combinations generated — check the price/stock/image for each row', 'success');
+  function renderVB(){
+    const wrap = document.getElementById('vb-wrap'); if(!wrap) return;
+    const dl = document.getElementById('vb-names');
+    if(dl){ const names = VB_PRESETS.concat(Object.values(ATTRIBUTES).map(a => a.name)).filter((n,i,a)=>n && a.indexOf(n) === i); dl.innerHTML = names.map(n => '<option value="' + esc(n) + '">').join(''); }
+    let html = '';
+    VB.forEach((lv, i) => {
+      const saved = Object.values(ATTRIBUTES).find(a => a.name && a.name.toLowerCase() === lv.name.toLowerCase());
+      const chips = saved ? Object.keys(saved.values || {}).map(id => saved.values[id]).filter(v => !lv.values.some(x => x.label.toLowerCase() === String(v.label).toLowerCase()))
+        .map(v => '<button type="button" class="vb-chip" onclick="vbQuick(' + i + ',\'' + encodeURIComponent(v.label) + '\')">' + (v.hex ? '<i style="background:' + esc(v.hex) + '"></i>' : '') + '+ ' + esc(v.label) + '</button>').join('') : '';
+      const rows = lv.values.map((v, j) =>
+        '<div class="vb-val">' +
+          '<input class="vb-lab" value="' + esc(v.label) + '" onchange="vbValLabel(' + i + ',' + j + ',this.value)" placeholder="Value">' +
+          '<label class="vb-col" title="Colour (optional)"><input type="color" value="' + (/^#[0-9a-f]{6}$/i.test(v.hex || '') ? v.hex : '#cccccc') + '" onchange="vbValHex(' + i + ',' + j + ',this.value)"></label>' +
+          (v.hex ? '<button type="button" class="vb-x2" title="Remove colour" onclick="vbValHex(' + i + ',' + j + ',\'\')">no colour</button>' : '') +
+          (v.image
+            ? '<span class="vb-ph"><img alt="" src="' + esc(safeImgSrc(v.image)) + '"><button type="button" onclick="vbValImgClear(' + i + ',' + j + ')">&#10005;</button></span>'
+            : '<label class="vb-up">+ Photo<input type="file" accept="image/*" style="display:none;" onchange="vbValImg(' + i + ',' + j + ',this)"></label>') +
+          '<button type="button" class="vb-del" title="Remove value" onclick="vbValDel(' + i + ',' + j + ')">&#10005;</button>' +
+        '</div>').join('');
+      html += '<div class="vb-card">' +
+        '<div class="vb-head"><span class="vb-num">' + (i + 1) + '</span>' +
+          '<input class="vb-name" list="vb-names" value="' + esc(lv.name) + '" placeholder="Variant name — e.g. Color, Size" onchange="vbName(' + i + ',this.value)">' +
+          '<button type="button" class="vb-del" title="Remove this variant" onclick="vbDelLevel(' + i + ')">&#128465;</button></div>' +
+        (i > 0 ? '<div class="hint" style="margin:-2px 0 8px 34px;">Ye variant upar wale variant ke har option ke andar lagega.</div>' : '') +
+        '<div class="vb-vals">' + (rows || '<div class="hint">Abhi koi value nahi — neeche likh kar add karo.</div>') + '</div>' +
+        (chips ? '<div class="vb-chips">Saved: ' + chips + '</div>' : '') +
+        '<div class="vb-add"><input id="vb-in-' + i + '" placeholder="Values likho (comma se alag) — e.g. Red, Blue, Black" onkeydown="if(event.key===\'Enter\'){event.preventDefault();vbAddValues(' + i + ');}">' +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="vbAddValues(' + i + ')">+ Add value</button></div>' +
+      '</div>';
+    });
+    const last = VB[VB.length - 1];
+    const done = !last || (last.name && last.values.length);
+    html += done
+      ? '<button type="button" class="btn btn-primary btn-sm" onclick="vbAddLevel()">' + (VB.length ? '+ Add another variant (andar ka)' : '+ Add Variant') + '</button>'
+      : '<div class="hint">Naya variant add karne ke liye pehle upar wale variant ka naam aur kam se kam ek value bharo.</div>';
+    wrap.innerHTML = html;
+  }
+  function renderAttrSelectList(){ renderVB(); }
+
+  window.vbAddLevel = function(){ VB.push({ name: '', values: [] }); renderVB(); setTimeout(()=>{ const el = document.querySelectorAll('.vb-name'); if(el.length) el[el.length-1].focus(); }, 30); };
+  window.vbDelLevel = function(i){ if(!confirm('Is variant ko hatana hai? Iske combinations bhi badal jayenge.')) return; VB.splice(i, 1); vbSync(); renderVB(); };
+  window.vbName = function(i, v){ VB[i].name = vbClean(v); vbSync(); renderVB(); };
+  window.vbAddValues = function(i){
+    const inp = document.getElementById('vb-in-' + i); if(!inp) return;
+    const labels = inp.value.split(',').map(vbClean).filter(Boolean);
+    if(!labels.length){ toast('Pehle value likho', 'error'); return; }
+    labels.forEach(lb => { if(!VB[i].values.some(x => x.label.toLowerCase() === lb.toLowerCase())) VB[i].values.push({ label: lb, hex: '', image: '' }); });
+    vbSync(); renderVB();
+    setTimeout(()=>{ const e = document.getElementById('vb-in-' + i); if(e) e.focus(); }, 30);
   };
+  window.vbQuick = function(i, enc){
+    const lb = decodeURIComponent(enc);
+    const saved = Object.values(ATTRIBUTES).find(a => a.name && a.name.toLowerCase() === VB[i].name.toLowerCase());
+    const sv = saved ? Object.values(saved.values || {}).find(v => v.label === lb) : null;
+    VB[i].values.push({ label: lb, hex: sv && sv.hex || '', image: sv && sv.image || '' });
+    vbSync(); renderVB();
+  };
+  window.vbValLabel = function(i, j, v){
+    const nv = vbClean(v), old = VB[i].values[j].label;
+    if(!nv){ renderVB(); return; }
+    if(VB[i].values.some((x, k) => k !== j && x.label.toLowerCase() === nv.toLowerCase())){ toast('Ye value pehle se hai', 'error'); renderVB(); return; }
+    vbRenameInCombos(i, old, nv);
+    VB[i].values[j].label = nv; vbSync(); renderVB();
+  };
+  window.vbValHex = function(i, j, v){ VB[i].values[j].hex = v || ''; vbSync(); renderVB(); };
+  window.vbValDel = function(i, j){ VB[i].values.splice(j, 1); vbSync(); renderVB(); };
+  window.vbValImg = async function(i, j, inp){
+    const f = inp.files && inp.files[0]; if(!f) return;
+    try{ VB[i].values[j].image = await compressImage(f, 500, 0.8); vbSync(); renderVB(); }
+    catch(err){ toast('Photo load nahi hui: ' + err.message, 'error'); }
+  };
+  window.vbValImgClear = function(i, j){ VB[i].values[j].image = ''; vbSync(); renderVB(); };
+  window.generateVariantCombos = function(){ vbSync(); };
 
   window.updateComboField = function(key, field, val){
     if(!variantCombos[key]) variantCombos[key] = {};
@@ -1441,7 +1674,7 @@
         '<input id="bulk-stock" type="number" placeholder="Stock for all" style="width:120px;padding:7px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:12.5px;">' +
         '<button type="button" class="btn btn-outline btn-sm" onclick="bulkFillCombos(\'stock\')">Apply to all</button>' +
       '</div>';
-    wrap.innerHTML = bulkRow + '<table class="combo-table"><thead><tr><th>Combination</th><th>Photo</th><th>Price (₹)</th><th>Stock</th><th>SKU</th></tr></thead><tbody>' +
+    wrap.innerHTML = '<div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">Har combination ka Price &amp; Stock</div>' + bulkRow + '<div style="overflow-x:auto;"><table class="combo-table"><thead><tr><th>Combination</th><th>Photo</th><th>Price (₹)</th><th>Stock</th><th>SKU</th></tr></thead><tbody>' +
       keys.map(key=>{
         const parts = key.split('|');
         const label = groups.map((g,i)=> g.name + ': ' + parts[i]).join(', ');
@@ -1454,14 +1687,14 @@
           '<td><input type="number" value="' + (combo.price||0) + '" onchange="updateComboField(\'' + key + '\',\'price\', this.value)"></td>' +
           '<td><input type="number" value="' + (combo.stock||0) + '" onchange="updateComboField(\'' + key + '\',\'stock\', this.value)"' + (combo.stock <= 0 ? ' style="border-color:#D6473C;color:#D6473C;"' : '') + '></td>' +
           '<td><input type="text" value="' + esc(combo.sku||'') + '" placeholder="SKU" onchange="updateComboField(\'' + key + '\',\'sku\', this.value)"></td></tr>';
-      }).join('') + '</tbody></table>';
+      }).join('') + '</tbody></table></div>';
   }
 
   function resetVariantState(){
-    selectedAttrValues = {};
+    VB = [];
     lastGeneratedGroups = [];
     variantCombos = {};
-    renderAttrSelectList();
+    renderVB();
     renderVariantCombosTable();
   }
 
@@ -1660,14 +1893,17 @@
   // ============================================================
   // PRODUCTS
   // ============================================================
-  window.openProductModal = function(id){
-    document.getElementById('product-modal-title').textContent = id ? 'Edit Product' : 'Add Product';
+  window.openProductModal = function(id, mode){
+    PRODUCT_MODE = mode === 'prime' ? 'prime' : 'shop';
+    fillProdCategorySelect();
+    document.getElementById('product-modal-title').textContent = (id ? 'Edit ' : 'Add ') + (PRODUCT_MODE === 'prime' ? 'Prime Product' : 'Product');
     document.getElementById('prod-edit-id').value = id || '';
     currentProductImages = [];
     resetVariantState();
     if(id){
       get(ref(db, 'products/' + id)).then(snap=>{
         const p = snap.val() || {};
+        PRODUCT_MODE = p.prime ? 'prime' : 'shop'; fillProdCategorySelect();
         document.getElementById('prod-name').value = p.name || '';
         document.getElementById('prod-brand').value = p.brand || '';
         document.getElementById('prod-category').value = p.category || '';
@@ -1685,19 +1921,8 @@
             meta: g.meta ? JSON.parse(JSON.stringify(g.meta)) : {}
           }));
           variantCombos = Object.assign({}, p.variants.combos || {});
-          // re-check the matching attribute/value boxes so the picker reflects saved state
-          selectedAttrValues = {};
-          lastGeneratedGroups.forEach(g=>{
-            const attrId = Object.keys(ATTRIBUTES).find(id => ATTRIBUTES[id].name === g.name);
-            if(attrId){
-              const attr = ATTRIBUTES[attrId];
-              const valIds = g.options
-                .map(optLabel => Object.keys(attr.values || {}).find(vid => attr.values[vid].label === optLabel))
-                .filter(Boolean);
-              if(valIds.length) selectedAttrValues[attrId] = valIds;
-            }
-          });
-          renderAttrSelectList();
+          VB = lastGeneratedGroups.map(g => ({ name: g.name, values: g.options.map(o => ({ label: o, hex: (g.meta && g.meta[o] && g.meta[o].hex) || '', image: (g.meta && g.meta[o] && g.meta[o].image) || '' })) }));
+          renderVB();
           renderVariantCombosTable(lastGeneratedGroups);
         }
       });
@@ -1730,6 +1955,11 @@
       imageUrl: currentProductImages[0] || '',
       updatedAt: Date.now()
     };
+    if(PRODUCT_MODE === 'prime'){
+      data.prime = true;
+      const pc = primeCatList().find(c => c.slug === category);
+      data.primeType = pc ? pc.type : null;
+    }
 
     // safety net: even if "Generate Combinations" was never clicked, make sure
     // whatever attributes/values are checked right now actually get saved
@@ -1768,7 +1998,7 @@
 
   function renderProductsTable(products){
     const tbody = document.getElementById('products-table');
-    const ids = Object.keys(products);
+    const ids = Object.keys(products).filter(k => !(products[k] && products[k].prime));
     document.getElementById('stat-products').textContent = ids.length;
     if(ids.length === 0){
       tbody.innerHTML = '<tr><td colspan="6" class="empty-row">No products yet — use "+ Add Product" to get started.</td></tr>';
@@ -1787,6 +2017,104 @@
         '<td>'+(p.stock ?? '—')+'</td>' +
         '<td><button class="btn btn-outline btn-sm" onclick="openProductModal(\''+id+'\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteProduct(\''+id+'\')">Delete</button></td>' +
       '</tr>';
+    }).join('');
+  }
+
+
+  // ============================================================
+  // PRIME CATEGORIES (primeCategories) + PRIME PRODUCTS (products with prime:true)
+  // ============================================================
+  let PRIME_CATS = {};
+  let PRODUCT_MODE = 'shop';
+  let pcImage = '';
+  function primeCatList(type){
+    return Object.keys(PRIME_CATS).map(id => Object.assign({ id }, PRIME_CATS[id]))
+      .filter(c => !type || c.type === type)
+      .sort((a,b)=> (Number(a.order)||999) - (Number(b.order)||999) || String(a.name).localeCompare(String(b.name)));
+  }
+  window.pcAutoSlug = function(){ document.getElementById('pc-slug').value = document.getElementById('pc-name').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); };
+  function pcPreview(){ document.getElementById('pc-image-preview').innerHTML = pcImage ? '<div class="img-thumb" style="width:96px;height:96px;border-radius:50%;"><img src="' + esc(pcImage) + '" style="border-radius:50%;"></div>' : ''; }
+  window.handlePrimeCatImage = async function(e){
+    const file = (e.target.files || [])[0]; if(!file) return;
+    toast('Processing photo…');
+    try{ pcImage = await compressImage(file, 420, 0.82); pcPreview(); }catch(err){ toast('Could not process the photo', 'error'); }
+    e.target.value = '';
+  };
+  window.openPrimeCatModal = function(id){
+    const c = id ? (PRIME_CATS[id] || {}) : {};
+    document.getElementById('primecat-modal-title').textContent = id ? 'Edit Prime Category' : 'Add Prime Category';
+    document.getElementById('pc-edit-id').value = id || '';
+    document.getElementById('pc-name').value = c.name || '';
+    document.getElementById('pc-slug').value = c.slug || '';
+    document.getElementById('pc-type').value = c.type === 'drinks' ? 'drinks' : 'clothes';
+    document.getElementById('pc-order').value = c.order || '';
+    document.getElementById('pc-icon').value = c.icon || '';
+    pcImage = c.image || ''; pcPreview();
+    document.getElementById('primecat-modal-overlay').classList.add('show');
+  };
+  window.savePrimeCat = async function(){
+    const name = document.getElementById('pc-name').value.trim().slice(0,30);
+    const slug = document.getElementById('pc-slug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+    if(!name || !slug){ toast('Name and slug are required', 'error'); return; }
+    const editId = document.getElementById('pc-edit-id').value;
+    const dup = Object.keys(PRIME_CATS).find(k => k !== editId && (PRIME_CATS[k].slug === slug || String(PRIME_CATS[k].name).toLowerCase() === name.toLowerCase()) && PRIME_CATS[k].type === document.getElementById('pc-type').value);
+    if(dup){ toast('A Prime category with this name already exists', 'error'); return; }
+    const data = {
+      name, slug,
+      type: document.getElementById('pc-type').value === 'drinks' ? 'drinks' : 'clothes',
+      order: Math.max(0, Math.min(99, parseInt(document.getElementById('pc-order').value) || 0)),
+      icon: document.getElementById('pc-icon').value.trim().slice(0,4),
+      image: pcImage || ''
+    };
+    try{
+      if(editId) await set(ref(db, 'primeCategories/' + editId), data);
+      else await set(push(ref(db, 'primeCategories')), data);
+      toast('Prime category saved', 'success'); closeModal('primecat-modal-overlay');
+    }catch(err){ toast('Error: ' + err.message, 'error'); }
+  };
+  window.deletePrimeCat = async function(id){
+    const c = PRIME_CATS[id] || {};
+    const used = Object.keys(PRODUCTS).filter(k => PRODUCTS[k].prime && PRODUCTS[k].category === c.slug).length;
+    if(!confirm('Delete "' + (c.name || '') + '"?' + (used ? '\n' + used + ' Prime product(s) use it — they will stay but lose this category.' : ''))) return;
+    try{ await remove(ref(db, 'primeCategories/' + id)); toast('Prime category deleted'); }
+    catch(err){ toast('Error: ' + err.message, 'error'); }
+  };
+  function renderPrimeCatsTable(){
+    const tb = document.getElementById('primecats-table'); if(!tb) return;
+    const list = primeCatList();
+    if(!list.length){ tb.innerHTML = '<tr><td colspan="6" class="empty-row">No Prime categories yet — add Shirts, Pants… for Clothes and Energy, Cooler… for Drinks.</td></tr>'; }
+    else tb.innerHTML = list.map(c =>
+      '<tr><td>' + (c.image ? '<div style="width:44px;height:44px;border-radius:50%;background:url(' + safeImgSrc(c.image) + ') center/cover;"></div>' : '<span style="font-size:20px;">' + esc(c.icon || '✦') + '</span>') + '</td>' +
+      '<td><strong>' + esc(c.name) + '</strong></td>' +
+      '<td><span class="tag">' + (c.type === 'drinks' ? 'Drinks' : 'Clothes') + '</span></td>' +
+      '<td>' + (c.order || '—') + '</td><td class="mono">' + esc(c.slug) + '</td>' +
+      '<td><button class="btn btn-outline btn-sm" onclick="openPrimeCatModal(\'' + c.id + '\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deletePrimeCat(\'' + c.id + '\')">Delete</button></td></tr>').join('');
+    fillProdCategorySelect(); wrFillGroupSelect(); goFillCats(document.getElementById('go-category') ? document.getElementById('go-category').value : '');
+    syncPrimeGroupFields();
+  }
+  // normal vs prime category dropdown in the product form
+  function fillProdCategorySelect(){
+    const select = document.getElementById('prod-category'); if(!select) return;
+    const cur = select.value;
+    if(PRODUCT_MODE === 'prime'){
+      select.innerHTML = '<option value="">Select Prime category</option>' + primeCatList().map(c => '<option value="' + esc(c.slug) + '">' + esc(c.name) + ' (' + (c.type === 'drinks' ? 'Drinks' : 'Clothes') + ')</option>').join('');
+    } else {
+      select.innerHTML = '<option value="">Select category</option>' + Object.keys(CATEGORIES).map(id => '<option value="' + esc(CATEGORIES[id].slug) + '">' + esc(CATEGORIES[id].name) + '</option>').join('');
+    }
+    select.value = cur;
+  }
+  function renderPrimeProductsTable(){
+    const tb = document.getElementById('primeprods-table'); if(!tb) return;
+    const ids = Object.keys(PRODUCTS).filter(k => PRODUCTS[k].prime);
+    if(!ids.length){ tb.innerHTML = '<tr><td colspan="6" class="empty-row">No Prime products yet — use "+ Add Prime Product".</td></tr>'; return; }
+    tb.innerHTML = ids.map(id => {
+      const p = PRODUCTS[id];
+      const pc = primeCatList().find(c => c.slug === p.category);
+      return '<tr><td><div class="row-thumb">' + (p.imageUrl ? '<img src="' + esc(p.imageUrl) + '">' : '📦') + '</div></td>' +
+        '<td><strong>' + esc(p.name) + '</strong></td>' +
+        '<td><span class="tag">' + esc(pc ? pc.name + ' · ' + (pc.type === 'drinks' ? 'Drinks' : 'Clothes') : (p.category || '—')) + '</span></td>' +
+        '<td>₹' + Number(p.price).toLocaleString('en-IN') + '</td><td>' + (p.stock ?? '—') + '</td>' +
+        '<td><button class="btn btn-outline btn-sm" onclick="openProductModal(\'' + id + '\',\'prime\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteProduct(\'' + id + '\')">Delete</button></td></tr>';
     }).join('');
   }
 
@@ -1853,10 +2181,7 @@
     const ids = Object.keys(cats);
     document.getElementById('stat-categories').textContent = ids.length;
 
-    const select = document.getElementById('prod-category');
-    const currentVal = select.value;
-    select.innerHTML = '<option value="">Select category</option>' + ids.map(id => '<option value="'+esc(cats[id].slug)+'">'+esc(cats[id].name)+'</option>').join('');
-    select.value = currentVal;
+    fillProdCategorySelect();
 
     if(ids.length === 0){
       tbody.innerHTML = '<tr><td colspan="4" class="empty-row">No categories yet.</td></tr>';
@@ -2102,11 +2427,19 @@
 
   function populateGoProductSelect(){
     const select = document.getElementById('go-product-link');
-    const ids = Object.keys(PRODUCTS);
+    const ids = Object.keys(PRODUCTS).filter(k => PRODUCTS[k].prime);
     select.innerHTML = '<option value="">No product — detail view only</option>' +
       ids.map(id => '<option value="' + id + '">' + esc(PRODUCTS[id].name || 'Untitled') + '</option>').join('');
   }
 
+  function goFillCats(cur){
+    const sel = document.getElementById('go-category'); if(!sel) return;
+    if(cur === undefined) cur = sel.value;
+    let cl = primeCatList('drinks').map(c => c.name);
+    if(!cl.length) cl = String((LAST_GRANDOFFER || {}).categories || '').split(',').map(x=>x.trim()).filter(Boolean);
+    sel.innerHTML = '<option value="">No category (shows in "All" only)</option>' + cl.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join('');
+    sel.value = cl.indexOf(cur) >= 0 ? cur : '';
+  }
   window.openGoItemModal = function(id){
     document.getElementById('goitem-modal-title').textContent = id ? 'Edit Grand Offer Item' : 'Add Grand Offer Item';
     document.getElementById('go-edit-id').value = id || '';
@@ -2121,6 +2454,7 @@
       document.getElementById('go-product-link').value = it.linkedProductId || '';
       document.getElementById('go-accent').value = it.accent || '#c2b0dc';
       document.getElementById('go-word').value = it.word || '';
+      goFillCats(it.category || '');
       document.getElementById('go-order').value = it.order || '';
       currentGoImages = (it.images || []).slice();
     } else {
@@ -2128,6 +2462,7 @@
       document.getElementById('go-product-link').value = '';
       document.getElementById('go-accent').value = '#c2b0dc';
       document.getElementById('go-word').value = '';
+      goFillCats('');
       document.getElementById('go-order').value = '';
     }
     renderGoImagePreview();
@@ -2146,6 +2481,7 @@
       linkedProductId: document.getElementById('go-product-link').value || null,
       accent: document.getElementById('go-accent').value || '#c2b0dc',
       word: document.getElementById('go-word').value.trim().slice(0,14),
+      category: document.getElementById('go-category').value || '',
       order: Math.max(0, Math.min(99, parseInt(document.getElementById('go-order').value) || 0)),
       images: currentGoImages
     };
@@ -2598,11 +2934,93 @@
     }catch(err){ toast('Could not process the photo', 'error'); }
     event.target.value = '';
   };
+  function wrGroupNames(){
+    const pc = primeCatList('clothes').map(c => c.name);
+    if(pc.length) return pc.slice(0,12);
+    return String((LAST_WARDROBE.groups == null ? 'Man, Woman' : LAST_WARDROBE.groups)).split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);
+  }
+  function wrFillGroupSelect(cur){
+    const gsel = document.getElementById('wr-group'); if(!gsel) return;
+    if(cur === undefined) cur = gsel.value;
+    gsel.innerHTML = '<option value="">All categories</option>' + wrGroupNames().map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+    gsel.value = cur || '';
+  }
+  function syncPrimeGroupFields(){
+    const hasC = primeCatList('clothes').length > 0, hasD = primeCatList('drinks').length > 0;
+    const w = document.getElementById('wr-s-groups'), g = document.getElementById('go-s-cats');
+    if(w){ w.readOnly = hasC; if(hasC) w.value = primeCatList('clothes').map(c => c.name).join(', '); }
+    if(g){ g.readOnly = hasD; if(hasD) g.value = primeCatList('drinks').map(c => c.name).join(', '); }
+    const wn = document.getElementById('wr-groups-note'), gn = document.getElementById('go-cats-note');
+    if(wn) wn.textContent = hasC ? 'Managed in ✦ Prime · Categories (Clothes). Add or change categories there.' : 'Tip: create categories in ✦ Prime · Categories — they replace this list automatically.';
+    if(gn) gn.textContent = hasD ? 'Managed in ✦ Prime · Categories (Drinks). Add or change categories there.' : 'Tip: create categories in ✦ Prime · Categories — they replace this list automatically.';
+  }
   function populateWrProductSelect(){
     const sel = document.getElementById('wr-product-link');
     sel.innerHTML = '<option value="">No product — view only</option>' +
-      Object.keys(PRODUCTS).map(id => '<option value="'+id+'">'+esc(PRODUCTS[id].name || 'Untitled')+'</option>').join('');
+      Object.keys(PRODUCTS).filter(k => PRODUCTS[k].prime).map(id => '<option value="'+id+'">'+esc(PRODUCTS[id].name || 'Untitled')+'</option>').join('');
   }
+  let wrColors = [];
+  function wrColRender(){
+    const box = document.getElementById('wr-colors-list'); if(!box) return;
+    box.innerHTML = wrColors.map((c, i) =>
+      '<div class="vb-card" style="padding:10px;"><div class="vb-head" style="margin-bottom:8px;"><input class="vb-name" value="' + esc(c.name) + '" placeholder="Colour naam (e.g. Navy)" onchange="wrColField(' + i + ',\'name\',this.value)">' +
+      '<input type="color" value="' + (/^#[0-9a-f]{6}$/i.test(c.hex || '') ? c.hex : '#888888') + '" style="width:44px;height:38px;padding:2px;" onchange="wrColField(' + i + ',\'hex\',this.value)">' +
+      '<button type="button" class="vb-del" onclick="wrColDel(' + i + ')">&#10005;</button></div>' +
+      '<div style="display:flex;gap:14px;flex-wrap:wrap;">' +
+      ['front','back'].map(w => '<div><div class="hint" style="margin-bottom:4px;">' + (w === 'front' ? 'Front photo *' : 'Back photo (optional)') + '</div>' +
+        (c[w] ? '<div class="img-thumb"><img alt="" src="' + esc(safeImgSrc(c[w])) + '"><button type="button" onclick="wrColImgClear(' + i + ',\'' + w + '\')">&#10005;</button></div>' : '<input type="file" accept="image/*" onchange="wrColImg(' + i + ',\'' + w + '\',event)">') + '</div>').join('') +
+      '</div></div>').join('');
+  }
+  const WR_NAMED = [['Black','#1a1a1a'],['White','#f5f5f5'],['Grey','#8a8d91'],['Charcoal','#444b53'],['Navy','#1f2d5a'],['Blue','#2f66c8'],['Sky Blue','#8ec5ee'],['Teal','#1f8a8a'],['Green','#2e8b4f'],['Olive','#6b7035'],['Mint','#a8dcc0'],['Yellow','#e8c931'],['Mustard','#c99a1c'],['Orange','#e07a22'],['Red','#c8312f'],['Maroon','#6e1d28'],['Pink','#e88aa6'],['Purple','#6b3fa0'],['Lavender','#b9a6dc'],['Brown','#6b4630'],['Beige','#d8c3a0'],['Cream','#efe6d2'],['Khaki','#b8a574']];
+  function wrDominant(url){
+    return new Promise(res => {
+      const im = new Image();
+      im.onload = () => {
+        try{
+          const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d');
+          x.drawImage(im, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 40).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for(let i = 0; i < d.length; i += 4){
+            if(d[i+3] < 200) continue;
+            const mx = Math.max(d[i], d[i+1], d[i+2]), mn = Math.min(d[i], d[i+1], d[i+2]);
+            if(mn > 238) continue;            // plain white backdrop
+            r += d[i]; g += d[i+1]; b += d[i+2]; n++;
+          }
+          if(!n){ res({hex:'#888888', name:''}); return; }
+          r = Math.round(r/n); g = Math.round(g/n); b = Math.round(b/n);
+          const hex = '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+          let best = '', bd = 1e9;
+          WR_NAMED.forEach(nc => { const h = nc[1]; const dr = r - parseInt(h.slice(1,3),16), dg = g - parseInt(h.slice(3,5),16), db2 = b - parseInt(h.slice(5,7),16); const dd = dr*dr + dg*dg + db2*db2; if(dd < bd){ bd = dd; best = nc[0]; } });
+          res({hex, name: best});
+        }catch(e){ res({hex:'#888888', name:''}); }
+      };
+      im.onerror = () => res({hex:'#888888', name:''});
+      im.src = url;
+    });
+  }
+  window.wrColBulk = async function(ev){
+    const files = Array.from(ev.target.files || []).slice(0, 12); ev.target.value = '';
+    if(!files.length) return;
+    toast('Photos process ho rahi hain…');
+    for(const f of files){
+      try{
+        const url = await compressImage(f, 1000, 0.8);
+        const dm = await wrDominant(url);
+        wrColors.push({ name: dm.name, hex: dm.hex, front: url, back: '' });
+      }catch(e){ toast('Ek photo load nahi hui', 'error'); }
+    }
+    wrColRender();
+    toast('Colours add ho gaye — naam check kar lo', 'success');
+  };
+  window.wrColAdd = function(){ wrColors.push({ name: '', hex: '#888888', front: '', back: '' }); wrColRender(); };
+  window.wrColDel = function(i){ wrColors.splice(i, 1); wrColRender(); };
+  window.wrColField = function(i, f, v){ wrColors[i][f] = String(v || '').trim(); };
+  window.wrColImgClear = function(i, w){ wrColors[i][w] = ''; wrColRender(); };
+  window.wrColImg = async function(i, w, ev){
+    const f = (ev.target.files || [])[0]; if(!f) return;
+    toast('Processing photo…');
+    try{ wrColors[i][w] = await compressImage(f, 1000, 0.8); wrColRender(); }catch(e){ toast('Could not process the photo', 'error'); }
+  };
   window.openWrItemModal = function(id){
     document.getElementById('writem-modal-title').textContent = id ? 'Edit Garment' : 'Add Garment';
     document.getElementById('wr-edit-id').value = id || '';
@@ -2615,13 +3033,14 @@
     document.getElementById('wr-details').value = (it.details || []).map(d => d.k + ': ' + d.v).join('\n');
     document.getElementById('wr-number').value = it.number || '';
     document.getElementById('wr-order').value = it.order || '';
-    { const gs = String((LAST_WARDROBE.groups == null ? 'Man, Woman' : LAST_WARDROBE.groups)).split(',').map(x=>x.trim()).filter(Boolean);
-      const gsel = document.getElementById('wr-group');
-      gsel.innerHTML = '<option value="">Both / all tabs</option>' + gs.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
-      gsel.value = it.group || ''; }
+    wrFillGroupSelect(it.group || '');
     document.getElementById('wr-product-link').value = it.linkedProductId || '';
     document.getElementById('wr-accent').value = it.accent || '#c9a45c';
     wrFront = it.front || ''; wrBack = it.back || '';
+    document.getElementById('wr-cname').value = it.colorName || '';
+    document.getElementById('wr-chex').value = /^#[0-9a-f]{6}$/i.test(it.colorHex || '') ? it.colorHex : '#222222';
+    wrColors = Array.isArray(it.colors) ? it.colors.map(c => Object.assign({name:'',hex:'#888888',front:'',back:''}, c)) : [];
+    wrColRender();
     renderWrPreviews();
     document.getElementById('writem-modal-overlay').classList.add('show');
   };
@@ -2645,8 +3064,12 @@
       linkedProductId: document.getElementById('wr-product-link').value || null,
       accent: document.getElementById('wr-accent').value || '#c9a45c',
       front: wrFront,
-      back: wrBack || ''
+      back: wrBack || '',
+      colorName: document.getElementById('wr-cname').value.trim(),
+      colorHex: document.getElementById('wr-chex').value || '',
+      colors: wrColors.filter(c => c.front).map(c => ({ name: c.name || '', hex: c.hex || '', front: c.front, back: c.back || '' }))
     };
+    if(wrColors.some(c => !c.front)){ toast('Har extra colour ki front photo chahiye (ya us colour ko hata do)', 'error'); return; }
     const editId = document.getElementById('wr-edit-id').value;
     try{
       if(editId) await set(ref(db, 'settings/wardrobe/items/' + editId), data);
@@ -2682,7 +3105,7 @@
         set(ref(db,'settings/wardrobe/subtitle'), g('wr-s-subtitle')),
         set(ref(db,'settings/wardrobe/button'), g('wr-s-button') || 'Enter the Room'),
         set(ref(db,'settings/wardrobe/hint'), g('wr-s-hint')),
-        set(ref(db,'settings/wardrobe/groups'), g('wr-s-groups').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).join(', ')),
+        set(ref(db,'settings/wardrobe/groups'), (primeCatList('clothes').length ? primeCatList('clothes').map(c=>c.name) : g('wr-s-groups').split(',').map(x=>x.trim()).filter(Boolean)).slice(0,12).join(', ')),
         set(ref(db,'settings/wardrobe/wallText'), g('wr-s-wall') || 'clothing'),
         set(ref(db,'settings/wardrobe/labelColor'), document.getElementById('wr-s-label').value || '#C9B8E8'),
         set(ref(db,'settings/wardrobe/theme'), document.getElementById('wr-s-theme').value),
@@ -2970,6 +3393,32 @@
     tb.innerHTML = ids.length ? ids.map(id => { const i = map[id]; return '<tr><td>' + new Date(i.at||0).toLocaleString('en-IN') + '</td><td><strong>' + esc(i.kind || '') + '</strong>' + (i.expected ? '<br><small>expected ' + (i.expected/100) + ' · got ' + ((i.got||0)/100) + '</small>' : '') + '</td><td class="mono">' + esc(i.orderNumber || '—') + '</td><td class="mono">' + esc(i.paymentId || '—') + '</td><td><button class="btn btn-outline btn-sm" onclick="resolveIssue(\'' + esc(id) + '\')">Mark resolved</button></td></tr>'; }).join('') : '<tr><td colspan="5" class="empty-row">Nothing to review ✓</td></tr>';
   }
 
+  // ---- Prime (settings/prime) ----
+  let LAST_PRIME = {};
+  function primeStatus(){
+    const el = document.getElementById('pr-status'); if(!el) return;
+    const wr = LAST_WARDROBE || {}, go = LAST_GRANDOFFER || {};
+    const wn = Object.keys(wr.items || {}).length, gn = Object.keys(go.items || {}).length;
+    el.innerHTML = 'Clothes: ' + (wr.enabled ? '🟢 unlocked' : '🔒 locked') + ' · ' + wn + ' garment(s) &nbsp;|&nbsp; Drinks: ' + (go.enabled ? '🟢 unlocked' : '🔒 locked') + ' · ' + gn + ' drink(s)';
+  }
+  window.savePrime = async function(){
+    const g = id => document.getElementById(id).value.trim();
+    const data = {
+      enabled: document.getElementById('pr-s-enabled').checked,
+      title: g('pr-s-title').slice(0,40) || 'ZYNX Prime',
+      subtitle: g('pr-s-subtitle').slice(0,120),
+      clothesLabel: g('pr-s-clabel').slice(0,20) || 'Clothes',
+      drinksLabel: g('pr-s-dlabel').slice(0,20) || 'Drinks',
+      defaultTab: ['clothes','drinks'].indexOf(g('pr-s-default')) >= 0 ? g('pr-s-default') : '',
+      showClothes: document.getElementById('pr-s-showc').checked,
+      showDrinks: document.getElementById('pr-s-showd').checked,
+      lockTitle: g('pr-s-ltitle').slice(0,60),
+      lockMessage: g('pr-s-lmsg').slice(0,160)
+    };
+    if(!data.showClothes && !data.showDrinks){ toast('Keep at least one tab visible', 'error'); return; }
+    try{ await set(ref(db, 'settings/prime'), data); toast(data.enabled ? 'Prime saved — it is LIVE' : 'Prime saved — it is locked', 'success'); }
+    catch(err){ toast('Error: ' + err.message, 'error'); }
+  };
   window.saveGoSettings = async function(){
     const data = {
       title: document.getElementById('go-s-title').value.trim() || 'Grand Offer',
@@ -2979,6 +3428,7 @@
       ctaText: document.getElementById('go-s-cta').value.trim().slice(0,20) || 'SHOP NOW',
       autoplay: Math.max(0, Math.min(30, parseInt(document.getElementById('go-s-auto').value) || 0)),
       showTabs: document.getElementById('go-s-tabs').checked,
+      categories: (primeCatList('drinks').length ? primeCatList('drinks').map(c=>c.name) : document.getElementById('go-s-cats').value.split(',').map(x=>x.trim()).filter(Boolean)).slice(0,12).join(', '),
       items: LAST_GRANDOFFER.items || {}
     };
     try{ await set(ref(db, 'grandOffer'), data); toast('Grand Offer settings saved', 'success'); }
@@ -3672,10 +4122,21 @@
       renderAttributesTable(ATTRIBUTES);
       renderAttrSelectList();
     });
-    onValue(ref(db, 'products'), snap=>{ PRODUCTS = snap.exists() ? snap.val() : {}; renderProductsTable(PRODUCTS); renderBannersTable(); renderGoTable(); fxRender(); });
+    onValue(ref(db, 'primeCategories'), snap=>{ PRIME_CATS = snap.exists() ? snap.val() : {}; renderPrimeCatsTable(); }, ()=>{});
+    onValue(ref(db, 'products'), snap=>{ PRODUCTS = snap.exists() ? snap.val() : {}; renderProductsTable(PRODUCTS); renderPrimeProductsTable(); renderPrimeCatsTable(); renderBannersTable(); renderGoTable(); fxRender(); });
     onValue(ref(db, 'banners'), snap=>{ LAST_BANNERS = snap.exists() ? snap.val() : {}; renderBannersTable(); });
     onValue(ref(db, 'heroDefaults'), snap=>{ LAST_HD = snap.exists() ? snap.val() : {}; renderBannersTable(); }, ()=>{});
     onValue(ref(db, 'paymentIssues'), snap => renderPayIssues(snap.exists() ? snap.val() : {}), () => {});
+    onValue(ref(db, 'settings/prime'), snap=>{
+      LAST_PRIME = snap.exists() ? snap.val() : {};
+      const sv = (id,v)=>{ const el = document.getElementById(id); if(el) el.value = v || ''; };
+      sv('pr-s-title', LAST_PRIME.title); sv('pr-s-subtitle', LAST_PRIME.subtitle); sv('pr-s-clabel', LAST_PRIME.clothesLabel); sv('pr-s-dlabel', LAST_PRIME.drinksLabel);
+      sv('pr-s-default', LAST_PRIME.defaultTab); sv('pr-s-ltitle', LAST_PRIME.lockTitle); sv('pr-s-lmsg', LAST_PRIME.lockMessage);
+      document.getElementById('pr-s-enabled').checked = !!LAST_PRIME.enabled;
+      document.getElementById('pr-s-showc').checked = LAST_PRIME.showClothes !== false;
+      document.getElementById('pr-s-showd').checked = LAST_PRIME.showDrinks !== false;
+      primeStatus(); syncPrimeGroupFields();
+    }, ()=>{});
     onValue(ref(db, 'settings/hero'), snap=>{
       LAST_HERO = snap.exists() ? snap.val() : {};
       const sv = (id,v)=>{ const el = document.getElementById(id); if(el && document.activeElement !== el) el.value = v || ''; };
@@ -3691,7 +4152,8 @@
       document.getElementById('go-s-cta').value = LAST_GRANDOFFER.ctaText || '';
       document.getElementById('go-s-auto').value = LAST_GRANDOFFER.autoplay || 0;
       document.getElementById('go-s-tabs').checked = LAST_GRANDOFFER.showTabs !== false;
-      renderGoTable();
+      document.getElementById('go-s-cats').value = LAST_GRANDOFFER.categories || '';
+      renderGoTable(); primeStatus(); syncPrimeGroupFields();
     });
     onValue(ref(db, 'settings/wardrobe'), snap=>{
       LAST_WARDROBE = snap.exists() ? snap.val() : {};
@@ -3702,6 +4164,7 @@
       set_('wr-s-groups', LAST_WARDROBE.groups == null ? 'Man, Woman' : LAST_WARDROBE.groups); set_('wr-s-wall', LAST_WARDROBE.wallText || '');
       set_('wr-s-label', LAST_WARDROBE.labelColor || '#C9B8E8');
       document.getElementById('wr-s-enabled').checked = !!LAST_WARDROBE.enabled;
+      primeStatus(); syncPrimeGroupFields();
       renderWrTable();
     });
     onValue(ref(db, 'deliveryBoys'), snap=>{ DB_BOYS = snap.exists() ? snap.val() : {}; renderDbPanel(); }, ()=>{});
@@ -3715,6 +4178,87 @@
     fxStart();
     loadSettingsIntoForms();
   }
+</script>
+<script id="adm-ui-js">
+(function(){
+  var GROUPS=[
+    ['Overview',['panel-dashboard','panel-orders','panel-returns']],
+    ['Catalog',['panel-products','panel-categories','panel-attributes','panel-banners']],
+    ['✦ Prime',['panel-prime','panel-primecats','panel-primeprods','panel-grandoffer','panel-wardrobe']],
+    ['People & Ops',['panel-users','panel-deliveryboys','panel-factory','panel-coupons']],
+    ['Settings',['panel-payment','panel-delivery','panel-settings','panel-advanced']]
+  ];
+  var LABEL={'panel-prime':'Prime Lock & Settings','panel-primecats':'Prime Categories','panel-primeprods':'Prime Products','panel-grandoffer':'Prime Drinks (Grand Offer)','panel-wardrobe':'Prime Clothes (Wardrobe)','panel-attributes':'Variant Attributes','panel-banners':'Banners / Slider','panel-deliveryboys':'Delivery Boys','panel-factory':'Live Factory'};
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var sb=document.querySelector('.sidebar'); if(!sb) return;
+  var items={}; sb.querySelectorAll('.nav-item[data-panel]').forEach(function(b){
+    var tn=null; for(var i=b.childNodes.length-1;i>=0;i--){ if(b.childNodes[i].nodeType===3 && b.childNodes[i].textContent.trim()){tn=b.childNodes[i];break;} }
+    var txt=(tn?tn.textContent.trim():b.textContent.trim());
+    var lb=document.createElement('span'); lb.className='nav-lb'; lb.textContent=LABEL[b.dataset.panel]||txt; if(tn) tn.parentNode.replaceChild(lb,tn); else b.appendChild(lb);
+    b.title=lb.textContent; items[b.dataset.panel]=b;
+  });
+  var foot=sb.querySelector('.sb-foot');
+  var sw=document.createElement('div'); sw.className='sb-search';
+  sw.innerHTML='<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="sb-q" aria-keyshortcuts="Control+K Meta+K" placeholder="Search menu…" autocomplete="off" aria-label="Search menu"><kbd aria-hidden="true">Ctrl K</kbd>';
+  sb.insertBefore(sw, sb.querySelector('.nav-item'));
+  var collapsed={}; try{collapsed=JSON.parse(ls('adm_groups')||'{}')||{};}catch(e){}
+  var holder=document.createDocumentFragment();
+  GROUPS.forEach(function(g){
+    var wrap=document.createElement('div'); wrap.className='sb-group'+(collapsed[g[0]]?' closed':''); wrap.dataset.g=g[0];
+    var h=document.createElement('button'); h.type='button'; h.className='sb-gh'; h.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    h.firstChild.textContent=g[0];
+    var box=document.createElement('div'); box.className='sb-items'; box.id='sbg-'+g[0].replace(/\W+/g,'');
+    h.setAttribute('aria-controls',box.id); h.setAttribute('aria-expanded',String(!wrap.classList.contains('closed')));
+    h.onclick=function(){ wrap.classList.toggle('closed'); var c=wrap.classList.contains('closed'); h.setAttribute('aria-expanded',String(!c)); collapsed[g[0]]=c; ls('adm_groups',JSON.stringify(collapsed)); };
+    g[1].forEach(function(id){ if(items[id]) box.appendChild(items[id]); });
+    wrap.appendChild(h); wrap.appendChild(box); holder.appendChild(wrap);
+  });
+  var empty=document.createElement('div'); empty.className='sb-empty'; empty.setAttribute('role','status'); holder.appendChild(empty);
+  var left=Object.keys(items).filter(function(id){return !GROUPS.some(function(g){return g[1].indexOf(id)>-1;});});
+  if(left.length){ var w=document.createElement('div'); w.className='sb-group'; w.innerHTML='<button type="button" class="sb-gh"><span>More</span></button><div class="sb-items"></div>'; left.forEach(function(id){w.lastChild.appendChild(items[id]);}); holder.insertBefore(w,empty); }
+  var navEl=document.createElement('nav'); navEl.setAttribute('aria-label','Admin sections'); navEl.appendChild(holder); sb.insertBefore(navEl, foot);
+  var q=document.getElementById('sb-q');
+  function filt(){
+    var t=q.value.trim().toLowerCase(), any=false;
+    sb.querySelectorAll('.sb-group').forEach(function(g){
+      var vis=0; g.querySelectorAll('.nav-item').forEach(function(b){ var ok=!t||b.textContent.toLowerCase().indexOf(t)>-1; b.classList.toggle('sb-hide',!ok); if(ok) vis++; });
+      g.classList.toggle('sb-hide',!vis); if(t&&vis) g.classList.remove('closed'); if(vis) any=true;
+    });
+    empty.style.display='block'; empty.textContent=(t&&!any)?'No menu items found':'';
+  }
+  q.addEventListener('input',filt);
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ var f=sb.querySelector('.nav-item:not(.sb-hide)[data-panel]'); if(f){ f.click(); q.value=''; filt(); q.blur(); } }
+    if(e.key==='Escape'){ q.value=''; filt(); q.blur(); }
+  });
+  var mq=window.matchMedia('(max-width:900px)');
+  document.addEventListener('keydown',function(e){
+    if(document.querySelector('.modal-overlay.show')) return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); if(mq.matches) setDrawer(true); q.focus(); q.select(); }
+    if(e.key==='Escape'&&document.body.classList.contains('adm-open')&&document.activeElement!==q) setDrawer(false,true);
+  });
+  var bar=document.createElement('div'); bar.className='adm-mbar';
+  bar.innerHTML='<button type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><b>ZYNX</b><span id="adm-cur">Dashboard</span>';
+  var app=document.getElementById('app'); app.insertBefore(bar, app.firstChild);
+  var scrim=document.createElement('div'); scrim.className='adm-scrim'; document.body.appendChild(scrim);
+  scrim.setAttribute('aria-hidden','true');
+  var burger=bar.querySelector('button'), mainEl=document.querySelector('.main'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-controls','adm-sidebar'); sb.id='adm-sidebar';
+  function setDrawer(open,focusBack){
+    document.body.classList.toggle('adm-open',open); burger.setAttribute('aria-expanded',String(open));
+    if(mq.matches&&mainEl) mainEl.inert=open;
+    if(open) setTimeout(function(){ q.focus(); },30); else if(focusBack) burger.focus();
+  }
+  burger.onclick=function(){ setDrawer(true); };
+  scrim.onclick=function(){ setDrawer(false,true); };
+  mq.addEventListener('change',function(){ if(!mq.matches){ setDrawer(false); } });
+  sb.addEventListener('click',function(e){
+    var b=e.target.closest('.nav-item[data-panel]'); if(!b) return;
+    var g=b.closest('.sb-group'); if(g) g.classList.remove('closed');
+    setDrawer(false);
+    setTimeout(function(){ window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); },20);
+  });
+  new MutationObserver(function(){ var a=sb.querySelector('.nav-item.active[data-panel]'); if(!a) return; sb.querySelectorAll('[aria-current]').forEach(function(n){n.removeAttribute('aria-current');}); a.setAttribute('aria-current','page'); var g=a.closest('.sb-group'); if(g&&g.classList.contains('closed')){ g.classList.remove('closed'); var gh=g.querySelector('.sb-gh'); if(gh) gh.setAttribute('aria-expanded','true'); } var c=document.getElementById('adm-cur'); if(c) c.textContent=a.title||''; }).observe(sb,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
